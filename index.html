@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="LifeSync personal productivity and wellness dashboard">
+    <title>LifeSync | Daily Dashboard</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/responsive.css">
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar" aria-label="Main sidebar">
+        <a class="brand" href="#dashboard" aria-label="LifeSync home">LifeSync</a>
+
+        <nav class="primary-navigation" aria-label="Primary navigation">
+          <ul>
+            <li><a href="#dashboard" aria-current="page">Dashboard</a></li>
+            <li><a href="#tasks">Tasks</a></li>
+            <li><a href="#wellness">Wellness</a></li>
+            <li><a href="#productivity">Productivity</a></li>
+            <li><a href="#assistant">Assistant</a></li>
+          </ul>
+        </nav>
+
+      </aside>
+
+      <div class="main-area">
+        <header class="topbar">
+          <div>
+            <p class="eyebrow">Personal dashboard</p>
+            <h1 id="page-title">Today</h1>
+          </div>
+        </header>
+
+        <main id="dashboard" aria-labelledby="page-title">
+          <section class="welcome-section" aria-labelledby="welcome-title">
+            <h2 id="welcome-title">Your day at a glance</h2>
+            <p>Use this space to plan your day and check in with your wellbeing.</p>
+          </section>
+
+          <section class="dashboard-grid" aria-label="Daily overview">
+            <article class="dashboard-card" id="tasks" aria-labelledby="tasks-title">
+              <header>
+                <h2 id="tasks-title">Tasks</h2>
+                <a href="#tasks">View tasks</a>
+              </header>
+              <div class="card-content" aria-live="polite"></div>
+            </article>
+
+            <article class="dashboard-card" id="wellness" aria-labelledby="wellness-title">
+              <header>
+                <h2 id="wellness-title">Wellness</h2>
+              </header>
+              <div class="card-content" aria-live="polite"></div>
+            </article>
+
+            <article class="dashboard-card" id="productivity" aria-labelledby="productivity-title">
+              <header>
+                <h2 id="productivity-title">Productivity</h2>
+              </header>
+              <div class="card-content" aria-live="polite"></div>
+            </article>
+
+            <article class="dashboard-card assistant-card" id="assistant" aria-labelledby="assistant-title">
+              <header>
+                <h2 id="assistant-title">Personal assistant</h2>
+              </header>
+              <div class="card-content" aria-live="polite"></div>
+            </article>
+          </section>
+        </main>
+      </div>
+    </div>
+  </body>
+</html>
