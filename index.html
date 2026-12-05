@@ -29,6 +29,7 @@
             <li><a class="navigation-link" href="#tasks"><span class="nav-icon" aria-hidden="true">✓</span>Tasks</a></li>
             <li><a class="navigation-link" href="#study"><span class="nav-icon" aria-hidden="true">▤</span>Study</a></li>
             <li><a class="navigation-link" href="#mood"><span class="nav-icon" aria-hidden="true">☻</span>Mood</a></li>
+            <li><a class="navigation-link" href="#profile"><span class="nav-icon" aria-hidden="true">◉</span>Profile</a></li>
           </ul>
         </nav>
 
@@ -133,6 +134,108 @@
               <div class="feature-placeholder-icon mood-icon" aria-hidden="true">☻</div>
               <div><p class="eyebrow">Coming in a future milestone</p><h2 id="mood-title">Mood</h2><p>A private space for optional mood check-ins.</p></div>
             </section>
+          </section>
+
+          <section class="profile-section" id="profile" aria-labelledby="profile-title" tabindex="-1">
+            <div class="profile-intro">
+              <p class="eyebrow">Your preferences</p>
+              <h2 id="profile-title">Profile &amp; goals</h2>
+              <p>Personalize LifeSync at your own pace. Personal details are optional and stay in this browser.</p>
+            </div>
+
+            <form class="profile-form" id="profile-form" novalidate>
+              <fieldset class="profile-fieldset">
+                <legend>Personal details <span class="optional-label">All optional</span></legend>
+                <p class="fieldset-description">Only add information you want LifeSync to remember. Height and weight are not used to calculate recommendations.</p>
+
+                <div class="profile-fields-grid">
+                  <div class="form-field form-field-wide">
+                    <label for="display-name">Name to display</label>
+                    <input id="display-name" name="displayName" type="text" autocomplete="name" maxlength="60" placeholder="For example, Alex">
+                  </div>
+
+                  <div class="form-field">
+                    <label for="profile-age">Age</label>
+                    <div class="input-with-unit">
+                      <input id="profile-age" name="age" type="number" inputmode="numeric" min="1" max="120" step="1" placeholder="Optional">
+                      <span class="unit-suffix">years</span>
+                    </div>
+                  </div>
+
+                  <div class="form-field">
+                    <label for="profile-activity-level">General activity level</label>
+                    <select id="profile-activity-level" name="activityLevel">
+                      <option value="">Choose if you like</option>
+                      <option value="mostly-sitting">Mostly sitting</option>
+                      <option value="light">Light activity</option>
+                      <option value="moderate">Moderate activity</option>
+                      <option value="high">High activity</option>
+                    </select>
+                  </div>
+
+                  <div class="form-field">
+                    <label for="profile-height">Height</label>
+                    <div class="input-with-unit">
+                      <input id="profile-height" name="height" type="number" inputmode="decimal" min="0.1" max="300" step="0.1" placeholder="Optional">
+                      <select id="height-unit" name="heightUnit" aria-label="Height unit">
+                        <option value="cm">cm</option>
+                        <option value="in">in</option>
+                      </select>
+                    </div>
+                  </div>
+
+                  <div class="form-field">
+                    <label for="profile-weight">Weight</label>
+                    <div class="input-with-unit">
+                      <input id="profile-weight" name="weight" type="number" inputmode="decimal" min="0.1" max="700" step="0.1" placeholder="Optional">
+                      <select id="weight-unit" name="weightUnit" aria-label="Weight unit">
+                        <option value="kg">kg</option>
+                        <option value="lb">lb</option>
+                      </select>
+                    </div>
+                  </div>
+                </div>
+              </fieldset>
+
+              <fieldset class="profile-fieldset">
+                <legend>Daily goals <span class="optional-label">Editable</span></legend>
+                <p class="fieldset-description">These are adjustable starter values for your own planning, not medical targets.</p>
+
+                <div class="profile-fields-grid goal-fields-grid">
+                  <div class="form-field">
+                    <label for="walking-goal">Walking goal</label>
+                    <div class="input-with-unit">
+                      <input id="walking-goal" name="walkingGoal" type="number" inputmode="decimal" min="1" max="100000" step="1" value="6000">
+                      <select id="walking-goal-unit" name="walkingGoalUnit" aria-label="Walking goal unit">
+                        <option value="steps">steps</option>
+                        <option value="km">km</option>
+                        <option value="mi">mi</option>
+                      </select>
+                    </div>
+                  </div>
+
+                  <div class="form-field">
+                    <label for="hydration-goal">Hydration goal</label>
+                    <div class="input-with-unit">
+                      <input id="hydration-goal" name="hydrationGoal" type="number" inputmode="decimal" min="1" max="20000" step="1" value="2000">
+                      <select id="hydration-goal-unit" name="hydrationGoalUnit" aria-label="Hydration goal unit">
+                        <option value="ml">mL</option>
+                        <option value="l">L</option>
+                      </select>
+                    </div>
+                  </div>
+                </div>
+              </fieldset>
+
+              <div class="profile-form-footer">
+                <p class="privacy-note"><span aria-hidden="true">◈</span> Saved profile information stays on this device.</p>
+                <div class="profile-actions">
+                  <button class="button button-secondary" id="reset-profile-button" type="button" disabled>Reset personal details</button>
+                  <button class="button button-primary" id="save-profile-button" type="submit" disabled>Save profile</button>
+                </div>
+              </div>
+              <p class="form-status" id="profile-form-status" role="status" aria-live="polite">Profile saving and reset will be available in the next stage.</p>
+            </form>
           </section>
         </main>
       </div>

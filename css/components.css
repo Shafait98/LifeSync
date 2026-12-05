@@ -413,3 +413,226 @@
   color: var(--color-muted);
   font-size: 0.85rem;
 }
+
+.profile-section {
+  max-width: 60rem;
+  margin-top: 3rem;
+  padding: clamp(1.25rem, 3vw, 2rem);
+  scroll-margin-top: 1rem;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+  background: var(--color-surface);
+  box-shadow: 0 8px 26px var(--color-shadow);
+}
+
+.profile-intro {
+  margin-bottom: 1.75rem;
+}
+
+.profile-intro .eyebrow {
+  margin-bottom: 0.4rem;
+}
+
+.profile-intro h2 {
+  margin-bottom: 0.45rem;
+  font-size: 1.35rem;
+  letter-spacing: -0.035em;
+}
+
+.profile-intro > p:last-child,
+.fieldset-description {
+  color: var(--color-muted);
+  font-size: 0.88rem;
+}
+
+.profile-form {
+  display: grid;
+  gap: 1.5rem;
+}
+
+.profile-fieldset {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.profile-fieldset legend {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  width: 100%;
+  margin-bottom: 0.35rem;
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.optional-label {
+  color: var(--color-muted);
+  font-size: 0.72rem;
+  font-weight: 550;
+}
+
+.fieldset-description {
+  margin-bottom: 1rem;
+  font-size: 0.82rem;
+}
+
+.profile-fields-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.form-field {
+  display: grid;
+  align-content: start;
+  gap: 0.4rem;
+  min-width: 0;
+}
+
+.form-field-wide {
+  grid-column: 1 / -1;
+}
+
+.form-field label {
+  font-size: 0.83rem;
+  font-weight: 650;
+}
+
+.form-field input,
+.form-field select {
+  width: 100%;
+  min-width: 0;
+  height: 2.8rem;
+  padding: 0.65rem 0.75rem;
+  border: 1px solid var(--color-border);
+  border-radius: 0.65rem;
+  background: var(--color-page);
+  color: var(--color-text);
+  font: inherit;
+  font-size: 0.88rem;
+}
+
+.form-field input::placeholder {
+  color: var(--color-muted);
+  opacity: 0.8;
+}
+
+.form-field input:focus-visible,
+.form-field select:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
+  border-color: var(--color-accent);
+}
+
+.input-with-unit {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 0.45rem;
+}
+
+.input-with-unit select,
+.unit-suffix {
+  min-width: 4.4rem;
+  text-align: center;
+}
+
+.unit-suffix {
+  display: inline-grid;
+  min-height: 2.8rem;
+  place-items: center;
+  padding-inline: 0.65rem;
+  border: 1px solid var(--color-border);
+  border-radius: 0.65rem;
+  background: var(--color-surface-soft);
+  color: var(--color-muted);
+  font-size: 0.82rem;
+}
+
+.profile-form-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-top: 1.2rem;
+  border-top: 1px solid var(--color-border);
+}
+
+.privacy-note {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--color-muted);
+  font-size: 0.78rem;
+}
+
+.privacy-note span {
+  color: var(--color-accent);
+}
+
+.profile-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 0.6rem;
+}
+
+.button {
+  min-height: 2.65rem;
+  padding: 0.6rem 0.9rem;
+  border: 1px solid transparent;
+  border-radius: 0.65rem;
+  font-size: 0.82rem;
+  font-weight: 650;
+  transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease;
+}
+
+.button-primary {
+  background: var(--color-accent);
+  color: #ffffff;
+}
+
+:root[data-theme="dark"] .button-primary {
+  color: #211e2b;
+}
+
+.button-primary:hover:not(:disabled) {
+  background: var(--color-accent-strong);
+}
+
+.button-secondary {
+  border-color: var(--color-border);
+  background: var(--color-surface);
+  color: var(--color-text);
+}
+
+.button-secondary:hover:not(:disabled) {
+  border-color: var(--color-accent);
+  background: var(--color-accent-soft);
+}
+
+.button:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+.form-status {
+  min-height: 1.3rem;
+  color: var(--color-muted);
+  font-size: 0.8rem;
+}
+
+.form-field.is-invalid input,
+.form-field.is-invalid select {
+  border-color: #c24f68;
+}
+
+.field-error {
+  color: #b33f58;
+  font-size: 0.75rem;
+}
+
+:root[data-theme="dark"] .field-error {
+  color: #f29aab;
+}
