@@ -1,74 +1,138 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="light">
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="description" content="LifeSync personal productivity and wellness dashboard">
-    <title>LifeSync | Daily Dashboard</title>
+    <meta name="theme-color" content="#f7f6fb">
+    <title>LifeSync | Dashboard</title>
+    <link rel="icon" href="data:,">
     <link rel="stylesheet" href="css/style.css">
     <link rel="stylesheet" href="css/components.css">
     <link rel="stylesheet" href="css/responsive.css">
+    <script type="module" src="js/app.js"></script>
   </head>
   <body>
     <div class="app-shell">
-      <aside class="sidebar" aria-label="Main sidebar">
-        <a class="brand" href="#dashboard" aria-label="LifeSync home">LifeSync</a>
+      <aside class="sidebar" id="sidebar" aria-label="Main sidebar">
+        <a class="brand" href="#dashboard" aria-label="LifeSync dashboard">
+          <span class="brand-mark" aria-hidden="true">L</span>
+          <span>LifeSync</span>
+        </a>
 
         <nav class="primary-navigation" aria-label="Primary navigation">
+          <p class="navigation-label">Workspace</p>
           <ul>
-            <li><a href="#dashboard" aria-current="page">Dashboard</a></li>
-            <li><a href="#tasks">Tasks</a></li>
-            <li><a href="#wellness">Wellness</a></li>
-            <li><a href="#productivity">Productivity</a></li>
-            <li><a href="#assistant">Assistant</a></li>
+            <li><a class="navigation-link is-active" href="#dashboard" aria-current="page"><span class="nav-icon" aria-hidden="true">⌂</span>Dashboard</a></li>
+            <li><a class="navigation-link" href="#activity"><span class="nav-icon" aria-hidden="true">◷</span>Activity</a></li>
+            <li><a class="navigation-link" href="#hydration"><span class="nav-icon" aria-hidden="true">♢</span>Hydration</a></li>
+            <li><a class="navigation-link" href="#tasks"><span class="nav-icon" aria-hidden="true">✓</span>Tasks</a></li>
+            <li><a class="navigation-link" href="#study"><span class="nav-icon" aria-hidden="true">▤</span>Study</a></li>
+            <li><a class="navigation-link" href="#mood"><span class="nav-icon" aria-hidden="true">☻</span>Mood</a></li>
           </ul>
         </nav>
 
+        <div class="sidebar-note">
+          <span class="sidebar-note-icon" aria-hidden="true">✦</span>
+          <p>A little progress each day adds up.</p>
+        </div>
+        <p class="sidebar-caption">Your personal space</p>
       </aside>
 
       <div class="main-area">
         <header class="topbar">
-          <div>
-            <p class="eyebrow">Personal dashboard</p>
-            <h1 id="page-title">Today</h1>
+          <div class="topbar-start">
+            <button class="icon-button menu-toggle" id="menu-toggle" type="button"
+              aria-label="Open navigation" aria-controls="sidebar" aria-expanded="false">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16" /></svg>
+            </button>
+            <div>
+              <p class="eyebrow">Your personal dashboard</p>
+              <h1 id="page-title">Dashboard</h1>
+            </div>
+          </div>
+          <div class="topbar-end">
+            <p class="current-date" id="current-date" aria-live="polite"></p>
+            <span class="topbar-divider" aria-hidden="true"></span>
+            <button class="icon-button theme-toggle" id="theme-toggle" type="button" aria-label="Switch to dark theme">
+              <svg class="theme-icon theme-icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg>
+              <svg class="theme-icon theme-icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.4 15.2A8.6 8.6 0 0 1 8.8 3.6 8.7 8.7 0 1 0 20.4 15.2Z"/></svg>
+            </button>
           </div>
         </header>
 
-        <main id="dashboard" aria-labelledby="page-title">
-          <section class="welcome-section" aria-labelledby="welcome-title">
-            <h2 id="welcome-title">Your day at a glance</h2>
-            <p>Use this space to plan your day and check in with your wellbeing.</p>
+        <main id="dashboard" aria-labelledby="page-title" tabindex="-1">
+          <section class="welcome-panel" aria-labelledby="welcome-title">
+            <div class="welcome-copy">
+              <p class="eyebrow">A fresh start, every day</p>
+              <h2 id="welcome-title">Make space for what matters.</h2>
+              <p>Your day, your pace. Build healthy routines one small step at a time.</p>
+            </div>
+            <div class="welcome-art" aria-hidden="true"><span class="welcome-orb"></span><span class="welcome-sparkle">✦</span></div>
           </section>
 
-          <section class="dashboard-grid" aria-label="Daily overview">
-            <article class="dashboard-card" id="tasks" aria-labelledby="tasks-title">
-              <header>
-                <h2 id="tasks-title">Tasks</h2>
-                <a href="#tasks">View tasks</a>
-              </header>
-              <div class="card-content" aria-live="polite"></div>
-            </article>
+          <section class="overview-section" aria-labelledby="overview-title">
+            <div class="section-heading">
+              <div>
+                <p class="eyebrow">Your daily snapshot</p>
+                <h2 id="overview-title">Overview</h2>
+              </div>
+            </div>
+            <div class="dashboard-grid">
+              <article class="dashboard-card overview-card">
+                <div class="card-icon activity-icon" aria-hidden="true">◷</div>
+                <div class="card-heading"><h3>Activity</h3></div>
+                <p class="card-description">Your movement and screen time will appear here.</p>
+                <a class="card-link" href="#activity">Explore activity <span aria-hidden="true">→</span></a>
+              </article>
+              <article class="dashboard-card overview-card">
+                <div class="card-icon hydration-icon" aria-hidden="true">♢</div>
+                <div class="card-heading"><h3>Hydration</h3></div>
+                <p class="card-description">Keep track of your daily water intake.</p>
+                <a class="card-link" href="#hydration">Explore hydration <span aria-hidden="true">→</span></a>
+              </article>
+              <article class="dashboard-card overview-card">
+                <div class="card-icon tasks-icon" aria-hidden="true">✓</div>
+                <div class="card-heading"><h3>Tasks</h3></div>
+                <p class="card-description">Plan your priorities and daily tasks.</p>
+                <a class="card-link" href="#tasks">Explore tasks <span aria-hidden="true">→</span></a>
+              </article>
+              <article class="dashboard-card overview-card">
+                <div class="card-icon study-icon" aria-hidden="true">▤</div>
+                <div class="card-heading"><h3>Study</h3></div>
+                <p class="card-description">Make room for focused learning sessions.</p>
+                <a class="card-link" href="#study">Explore study <span aria-hidden="true">→</span></a>
+              </article>
+              <article class="dashboard-card overview-card">
+                <div class="card-icon mood-icon" aria-hidden="true">☻</div>
+                <div class="card-heading"><h3>Mood</h3></div>
+                <p class="card-description">Check in with how you are feeling.</p>
+                <a class="card-link" href="#mood">Explore mood <span aria-hidden="true">→</span></a>
+              </article>
+            </div>
+          </section>
 
-            <article class="dashboard-card" id="wellness" aria-labelledby="wellness-title">
-              <header>
-                <h2 id="wellness-title">Wellness</h2>
-              </header>
-              <div class="card-content" aria-live="polite"></div>
-            </article>
-
-            <article class="dashboard-card" id="productivity" aria-labelledby="productivity-title">
-              <header>
-                <h2 id="productivity-title">Productivity</h2>
-              </header>
-              <div class="card-content" aria-live="polite"></div>
-            </article>
-
-            <article class="dashboard-card assistant-card" id="assistant" aria-labelledby="assistant-title">
-              <header>
-                <h2 id="assistant-title">Personal assistant</h2>
-              </header>
-              <div class="card-content" aria-live="polite"></div>
-            </article>
+          <section class="feature-sections" aria-label="Feature sections">
+            <section class="feature-placeholder" id="activity" aria-labelledby="activity-title" tabindex="-1">
+              <div class="feature-placeholder-icon activity-icon" aria-hidden="true">◷</div>
+              <div><p class="eyebrow">Coming in a future milestone</p><h2 id="activity-title">Activity</h2><p>Movement and LifeSync website usage summaries will live here. Browser tracking will measure this site only.</p></div>
+            </section>
+            <section class="feature-placeholder" id="hydration" aria-labelledby="hydration-title" tabindex="-1">
+              <div class="feature-placeholder-icon hydration-icon" aria-hidden="true">♢</div>
+              <div><p class="eyebrow">Coming in a future milestone</p><h2 id="hydration-title">Hydration</h2><p>A place to record and review water intake.</p></div>
+            </section>
+            <section class="feature-placeholder" id="tasks" aria-labelledby="tasks-title" tabindex="-1">
+              <div class="feature-placeholder-icon tasks-icon" aria-hidden="true">✓</div>
+              <div><p class="eyebrow">Coming in a future milestone</p><h2 id="tasks-title">Tasks</h2><p>A simple space to organize daily priorities.</p></div>
+            </section>
+            <section class="feature-placeholder" id="study" aria-labelledby="study-title" tabindex="-1">
+              <div class="feature-placeholder-icon study-icon" aria-hidden="true">▤</div>
+              <div><p class="eyebrow">Coming in a future milestone</p><h2 id="study-title">Study</h2><p>A place to plan focused study sessions.</p></div>
+            </section>
+            <section class="feature-placeholder" id="mood" aria-labelledby="mood-title" tabindex="-1">
+              <div class="feature-placeholder-icon mood-icon" aria-hidden="true">☻</div>
+              <div><p class="eyebrow">Coming in a future milestone</p><h2 id="mood-title">Mood</h2><p>A private space for optional mood check-ins.</p></div>
+            </section>
           </section>
         </main>
       </div>

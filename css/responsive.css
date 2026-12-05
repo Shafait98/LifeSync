@@ -1,0 +1,142 @@
+@media (max-width: 1100px) {
+  .app-shell {
+    grid-template-columns: 14rem minmax(0, 1fr);
+  }
+
+  .dashboard-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 760px) {
+  .app-shell {
+    display: block;
+  }
+
+  .sidebar {
+    position: fixed;
+    z-index: 10;
+    inset: 0 auto 0 0;
+    display: none;
+    width: min(18rem, 85vw);
+    min-height: 100dvh;
+    box-shadow: 12px 0 36px var(--color-shadow);
+  }
+
+  .sidebar.is-open {
+    display: flex;
+  }
+
+  .main-area {
+    padding: 1.35rem clamp(1rem, 4vw, 1.75rem) 3rem;
+  }
+
+  .topbar {
+    margin-bottom: 1.5rem;
+  }
+
+  .menu-toggle {
+    display: inline-grid;
+  }
+
+  .welcome-panel {
+    min-height: 10rem;
+    margin-bottom: 2rem;
+    padding: 1.5rem;
+  }
+
+  .welcome-art {
+    width: 6rem;
+    height: 6rem;
+    margin-right: 0;
+  }
+}
+
+@media (max-width: 540px) {
+  .main-area {
+    padding-inline: 1rem;
+  }
+
+  .topbar {
+    align-items: flex-start;
+  }
+
+  .topbar-start,
+  .topbar-end {
+    gap: 0.65rem;
+  }
+
+  .topbar h1 {
+    font-size: 1.3rem;
+  }
+
+  .topbar .eyebrow {
+    font-size: 0.61rem;
+    letter-spacing: 0.09em;
+  }
+
+  .current-date {
+    max-width: 6.8rem;
+    overflow: hidden;
+    font-size: 0.72rem;
+    text-overflow: ellipsis;
+  }
+
+  .topbar-divider {
+    display: none;
+  }
+
+  .icon-button {
+    width: 2.35rem;
+    height: 2.35rem;
+  }
+
+  .welcome-panel {
+    padding: 1.35rem;
+  }
+
+  .welcome-copy h2 {
+    font-size: 1.45rem;
+  }
+
+  .welcome-copy > p:last-child {
+    font-size: 0.85rem;
+  }
+
+  .welcome-art {
+    width: 4rem;
+    height: 4rem;
+    margin-left: 0.5rem;
+  }
+
+  .welcome-orb { inset: 0.25rem; }
+  .welcome-orb::before { inset: 0.45rem; }
+  .welcome-orb::after { inset: 0.9rem; }
+
+  .dashboard-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .dashboard-card {
+    min-height: auto;
+  }
+
+  .card-description {
+    min-height: auto;
+  }
+}
+
+@media (max-width: 360px) {
+  .welcome-art {
+    display: none;
+  }
+
+  .current-date {
+    max-width: 4rem;
+  }
+
+  .topbar-start,
+  .topbar-end {
+    gap: 0.5rem;
+  }
+}
