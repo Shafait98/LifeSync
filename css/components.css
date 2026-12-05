@@ -473,6 +473,16 @@
   font-weight: 550;
 }
 
+.required-label {
+  color: var(--color-accent-strong);
+  font-size: 0.72rem;
+  font-weight: 600;
+}
+
+.goals-placeholder {
+  opacity: 0.62;
+}
+
 .fieldset-description {
   margin-bottom: 1rem;
   font-size: 0.82rem;
@@ -621,6 +631,18 @@
   min-height: 1.3rem;
   color: var(--color-muted);
   font-size: 0.8rem;
+}
+
+.form-status[data-state="success"] {
+  color: var(--color-accent-strong);
+}
+
+.form-status[data-state="error"] {
+  color: #b33f58;
+}
+
+:root[data-theme="dark"] .form-status[data-state="error"] {
+  color: #f29aab;
 }
 
 .form-field.is-invalid input,

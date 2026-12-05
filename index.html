@@ -150,56 +150,61 @@
 
                 <div class="profile-fields-grid">
                   <div class="form-field form-field-wide">
-                    <label for="display-name">Name to display</label>
-                    <input id="display-name" name="displayName" type="text" autocomplete="name" maxlength="60" placeholder="For example, Alex">
+                    <label for="display-name">Name to display <span class="required-label">Required</span></label>
+                    <input id="display-name" name="displayName" type="text" autocomplete="name" maxlength="60" placeholder="For example, Alex" required aria-describedby="display-name-error">
+                    <p class="field-error" id="display-name-error" hidden></p>
                   </div>
 
                   <div class="form-field">
                     <label for="profile-age">Age</label>
                     <div class="input-with-unit">
-                      <input id="profile-age" name="age" type="number" inputmode="numeric" min="1" max="120" step="1" placeholder="Optional">
+                      <input id="profile-age" name="age" type="number" inputmode="numeric" min="1" max="120" step="1" placeholder="Optional" aria-describedby="profile-age-error">
                       <span class="unit-suffix">years</span>
                     </div>
+                    <p class="field-error" id="profile-age-error" hidden></p>
                   </div>
 
                   <div class="form-field">
                     <label for="profile-activity-level">General activity level</label>
-                    <select id="profile-activity-level" name="activityLevel">
+                    <select id="profile-activity-level" name="activityLevel" aria-describedby="profile-activity-error">
                       <option value="">Choose if you like</option>
                       <option value="mostly-sitting">Mostly sitting</option>
                       <option value="light">Light activity</option>
                       <option value="moderate">Moderate activity</option>
                       <option value="high">High activity</option>
                     </select>
+                    <p class="field-error" id="profile-activity-error" hidden></p>
                   </div>
 
                   <div class="form-field">
                     <label for="profile-height">Height</label>
                     <div class="input-with-unit">
-                      <input id="profile-height" name="height" type="number" inputmode="decimal" min="0.1" max="300" step="0.1" placeholder="Optional">
+                      <input id="profile-height" name="height" type="number" inputmode="decimal" min="0.1" max="300" step="0.1" placeholder="Optional" aria-describedby="profile-height-error">
                       <select id="height-unit" name="heightUnit" aria-label="Height unit">
                         <option value="cm">cm</option>
                         <option value="in">in</option>
                       </select>
                     </div>
+                    <p class="field-error" id="profile-height-error" hidden></p>
                   </div>
 
                   <div class="form-field">
                     <label for="profile-weight">Weight</label>
                     <div class="input-with-unit">
-                      <input id="profile-weight" name="weight" type="number" inputmode="decimal" min="0.1" max="700" step="0.1" placeholder="Optional">
+                      <input id="profile-weight" name="weight" type="number" inputmode="decimal" min="0.1" max="1500" step="0.1" placeholder="Optional" aria-describedby="profile-weight-error">
                       <select id="weight-unit" name="weightUnit" aria-label="Weight unit">
                         <option value="kg">kg</option>
                         <option value="lb">lb</option>
                       </select>
                     </div>
+                    <p class="field-error" id="profile-weight-error" hidden></p>
                   </div>
                 </div>
               </fieldset>
 
-              <fieldset class="profile-fieldset">
-                <legend>Daily goals <span class="optional-label">Editable</span></legend>
-                <p class="fieldset-description">These are adjustable starter values for your own planning, not medical targets.</p>
+              <fieldset class="profile-fieldset goals-placeholder" disabled aria-describedby="goals-stage-note">
+                <legend>Daily goals <span class="optional-label">Stage 4</span></legend>
+                <p class="fieldset-description" id="goals-stage-note">Goal settings will be enabled in Stage 4. The values shown are examples only, not medical targets.</p>
 
                 <div class="profile-fields-grid goal-fields-grid">
                   <div class="form-field">
@@ -230,11 +235,11 @@
               <div class="profile-form-footer">
                 <p class="privacy-note"><span aria-hidden="true">◈</span> Saved profile information stays on this device.</p>
                 <div class="profile-actions">
-                  <button class="button button-secondary" id="reset-profile-button" type="button" disabled>Reset personal details</button>
-                  <button class="button button-primary" id="save-profile-button" type="submit" disabled>Save profile</button>
+                  <button class="button button-secondary" id="reset-profile-button" type="button">Reset personal details</button>
+                  <button class="button button-primary" id="save-profile-button" type="submit">Save profile</button>
                 </div>
               </div>
-              <p class="form-status" id="profile-form-status" role="status" aria-live="polite">Profile saving and reset will be available in the next stage.</p>
+              <p class="form-status" id="profile-form-status" role="status" aria-live="polite">Add a display name to save your profile. Other personal details are optional.</p>
             </form>
           </section>
         </main>

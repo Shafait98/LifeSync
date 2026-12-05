@@ -41,3 +41,16 @@ export function removeStorage(key) {
     return false;
   }
 }
+
+/** Check whether one key exists without reading or changing unrelated values. */
+export function hasStorageKey(key) {
+  if (!isStorageAvailable()) {
+    return false;
+  }
+
+  try {
+    return window.localStorage.getItem(key) !== null;
+  } catch (error) {
+    return false;
+  }
+}
