@@ -83,13 +83,13 @@
               <article class="dashboard-card overview-card">
                 <div class="card-icon activity-icon" aria-hidden="true">◷</div>
                 <div class="card-heading"><h3>Activity</h3></div>
-                <p class="card-description">Your movement and screen time will appear here.</p>
+                <p class="card-description" id="walking-goal-summary" aria-live="polite">No walking goal set. Choose one in Profile.</p>
                 <a class="card-link" href="#activity">Explore activity <span aria-hidden="true">→</span></a>
               </article>
               <article class="dashboard-card overview-card">
                 <div class="card-icon hydration-icon" aria-hidden="true">♢</div>
                 <div class="card-heading"><h3>Hydration</h3></div>
-                <p class="card-description">Keep track of your daily water intake.</p>
+                <p class="card-description" id="hydration-goal-summary" aria-live="polite">No hydration goal set. Choose one in Profile.</p>
                 <a class="card-link" href="#hydration">Explore hydration <span aria-hidden="true">→</span></a>
               </article>
               <article class="dashboard-card overview-card">
@@ -202,36 +202,6 @@
                 </div>
               </fieldset>
 
-              <fieldset class="profile-fieldset goals-placeholder" disabled aria-describedby="goals-stage-note">
-                <legend>Daily goals <span class="optional-label">Stage 4</span></legend>
-                <p class="fieldset-description" id="goals-stage-note">Goal settings will be enabled in Stage 4. The values shown are examples only, not medical targets.</p>
-
-                <div class="profile-fields-grid goal-fields-grid">
-                  <div class="form-field">
-                    <label for="walking-goal">Walking goal</label>
-                    <div class="input-with-unit">
-                      <input id="walking-goal" name="walkingGoal" type="number" inputmode="decimal" min="1" max="100000" step="1" value="6000">
-                      <select id="walking-goal-unit" name="walkingGoalUnit" aria-label="Walking goal unit">
-                        <option value="steps">steps</option>
-                        <option value="km">km</option>
-                        <option value="mi">mi</option>
-                      </select>
-                    </div>
-                  </div>
-
-                  <div class="form-field">
-                    <label for="hydration-goal">Hydration goal</label>
-                    <div class="input-with-unit">
-                      <input id="hydration-goal" name="hydrationGoal" type="number" inputmode="decimal" min="1" max="20000" step="1" value="2000">
-                      <select id="hydration-goal-unit" name="hydrationGoalUnit" aria-label="Hydration goal unit">
-                        <option value="ml">mL</option>
-                        <option value="l">L</option>
-                      </select>
-                    </div>
-                  </div>
-                </div>
-              </fieldset>
-
               <div class="profile-form-footer">
                 <p class="privacy-note"><span aria-hidden="true">◈</span> Saved profile information stays on this device.</p>
                 <div class="profile-actions">
@@ -240,6 +210,69 @@
                 </div>
               </div>
               <p class="form-status" id="profile-form-status" role="status" aria-live="polite">Add a display name to save your profile. Other personal details are optional.</p>
+            </form>
+
+            <form class="profile-form goals-form" id="goals-form" novalidate>
+              <fieldset class="profile-fieldset goal-fieldset">
+                <legend>Daily goals</legend>
+                <p class="fieldset-description" id="goals-description">Choose your own targets and units. These are personal planning preferences, not medical recommendations. Activity tracking is not available yet.</p>
+
+                <div class="profile-fields-grid goal-fields-grid">
+                  <section class="goal-editor" aria-labelledby="walking-goal-heading">
+                    <h3 id="walking-goal-heading">Walking</h3>
+                    <div class="form-field">
+                      <label for="walking-goal-type">Goal type</label>
+                      <select id="walking-goal-type" name="walkingType" aria-describedby="walking-goal-help walking-goal-error">
+                        <option value="steps">Step count</option>
+                        <option value="distance">Distance</option>
+                      </select>
+                    </div>
+                    <div class="form-field">
+                      <label for="walking-goal">Daily target</label>
+                      <div class="input-with-unit">
+                        <input id="walking-goal" name="walkingTarget" type="number" inputmode="decimal" min="1" max="100000" step="1" placeholder="Enter a target" aria-describedby="walking-goal-help walking-goal-error">
+                        <span class="unit-suffix" id="walking-steps-unit">steps</span>
+                        <select id="walking-distance-unit" name="walkingDistanceUnit" aria-label="Distance unit" hidden disabled>
+                          <option value="km">km</option>
+                          <option value="mi">mi</option>
+                        </select>
+                      </div>
+                      <p class="field-help" id="walking-goal-help">Choose steps or distance. A step-counting device is not required to set a distance goal.</p>
+                      <p class="field-error" id="walking-goal-error" hidden></p>
+                    </div>
+                    <div class="goal-editor-footer">
+                      <button class="button button-primary" type="submit" data-goal-submit="walking">Save walking goal</button>
+                      <p class="goal-status form-status" id="walking-goal-status" role="status" aria-live="polite">No walking goal saved yet.</p>
+                    </div>
+                  </section>
+
+                  <section class="goal-editor" aria-labelledby="hydration-goal-heading">
+                    <h3 id="hydration-goal-heading">Hydration</h3>
+                    <div class="form-field">
+                      <label for="hydration-goal">Daily target</label>
+                      <div class="input-with-unit">
+                        <input id="hydration-goal" name="hydrationTarget" type="number" inputmode="decimal" min="1" max="10000" step="1" placeholder="Enter a target" aria-describedby="hydration-goal-help hydration-goal-error">
+                        <select id="hydration-goal-unit" name="hydrationUnit" aria-label="Hydration unit">
+                          <option value="ml">mL</option>
+                          <option value="l">L</option>
+                        </select>
+                      </div>
+                      <p class="field-help" id="hydration-goal-help">Choose a personal target. The app does not prescribe a water intake amount.</p>
+                      <p class="field-error" id="hydration-goal-error" hidden></p>
+                    </div>
+                    <div class="goal-editor-footer">
+                      <button class="button button-primary" type="submit" data-goal-submit="hydration">Save hydration goal</button>
+                      <p class="goal-status form-status" id="hydration-goal-status" role="status" aria-live="polite">No hydration goal saved yet.</p>
+                    </div>
+                  </section>
+                </div>
+              </fieldset>
+
+              <div class="profile-form-footer">
+                <p class="privacy-note"><span aria-hidden="true">◈</span> Goals are saved separately from your profile.</p>
+                <button class="button button-secondary" id="reset-goals-button" type="button">Reset wellness goals</button>
+              </div>
+              <p class="form-status" id="goals-form-status" role="status" aria-live="polite">Your goals are saved only in this browser.</p>
             </form>
           </section>
         </main>
