@@ -121,6 +121,23 @@
     grid-template-columns: minmax(0, 1fr);
   }
 
+  .activity-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .activity-fields-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .activity-fields-grid .form-field-wide {
+    grid-column: auto;
+  }
+
+  .activity-form-footer {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
   .form-field-wide {
     grid-column: auto;
   }
