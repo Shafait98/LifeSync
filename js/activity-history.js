@@ -19,13 +19,16 @@ function setText(id, value) {
   if (element) element.textContent = value;
 }
 
-export function renderDailyActivityRecord(record, selectedDate) {
+export function renderDailyActivityRecord(record, selectedDate, emptyMessage = "No activity has been recorded for this date.") {
   const dateLabel = document.getElementById("daily-activity-date");
   const emptyState = document.getElementById("daily-activity-empty");
   const results = document.getElementById("daily-activity-results");
 
   if (dateLabel) dateLabel.textContent = selectedDate ? formatDateKey(selectedDate) : "Choose a date to review activity.";
-  if (emptyState) emptyState.hidden = Boolean(record);
+  if (emptyState) {
+    emptyState.hidden = Boolean(record);
+    emptyState.textContent = emptyMessage;
+  }
   if (results) results.hidden = !record;
   if (!record) return;
 

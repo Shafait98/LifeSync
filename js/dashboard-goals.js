@@ -10,11 +10,11 @@ function getWalkingSummary(goal) {
   }
 
   if (goal.type === "steps") {
-    return `Daily goal: ${formatTarget(goal.targetSteps, 0)} steps. Progress tracking is not available yet.`;
+    return `Daily goal: ${formatTarget(goal.targetSteps, 0)} steps.`;
   }
 
   const target = toDisplayedWalkingTarget(goal);
-  return `Daily goal: ${formatTarget(target)} ${goal.displayUnit}. Progress tracking is not available yet.`;
+  return `Daily goal: ${formatTarget(target)} ${goal.displayUnit}.`;
 }
 
 function getHydrationSummary(goal) {

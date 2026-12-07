@@ -3,6 +3,7 @@ import { convertHydrationAmount, convertWalkingDistance, toDisplayedHydrationTar
 import { clearGoals, createEmptyGoals, loadGoals, saveGoals } from "./goals-data.js";
 import { validateHydrationGoal, validateWalkingGoal } from "./goals-validation.js";
 import { loadProfile } from "./profile-data.js";
+import { refreshActivitySummaries } from "./activity-dashboard.js";
 
 const GOAL_FIELDS = {
   walking: { input: "#walking-goal", error: "#walking-goal-error", status: "#walking-goal-status" },
@@ -260,6 +261,7 @@ export function initializeGoalsForm() {
     setStatus(document.querySelector(GOAL_FIELDS[goalType].status), "Goal saved on this device.", "success");
     setStatus(formStatus, "Goals are saved separately from your profile and theme settings.", "success");
     renderDashboardGoals(goals);
+    refreshActivitySummaries();
   });
 
   resetButton.addEventListener("click", () => {
@@ -281,5 +283,6 @@ export function initializeGoalsForm() {
     displaySavedGoalStatus("hydration", null);
     setStatus(formStatus, "Wellness goals cleared. Your profile and theme settings were kept.", "success");
     renderDashboardGoals(goals, "empty");
+    refreshActivitySummaries();
   });
 }

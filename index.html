@@ -177,9 +177,11 @@
                     </dl>
                   </div>
                   <div id="daily-goal-progress-panel" class="activity-progress-panel" hidden>
-                      <label for="daily-goal-progress">Goal completed</label>
-                      <progress id="daily-goal-progress" max="100" value="0">0%</progress>
-                      <p id="daily-progress-label">Progress will appear when activity and a matching goal are available.</p>
+                    <p class="activity-progress-target" id="daily-goal-target">No walking goal configured.</p>
+                    <label for="daily-goal-progress">Walking goal progress</label>
+                    <progress id="daily-goal-progress" max="100" value="0" hidden>0%</progress>
+                    <p id="daily-progress-label" role="status" aria-live="polite">Progress will appear when a goal and matching activity are available.</p>
+                    <p class="activity-progress-remaining" id="daily-progress-remaining" hidden></p>
                   </div>
                 </section>
 
@@ -293,7 +295,7 @@
             <form class="profile-form goals-form" id="goals-form" novalidate>
               <fieldset class="profile-fieldset goal-fieldset">
                 <legend>Daily goals</legend>
-                <p class="fieldset-description" id="goals-description">Choose your own targets and units. These are personal planning preferences, not medical recommendations. Activity tracking is not available yet.</p>
+                <p class="fieldset-description" id="goals-description">Choose your own targets and units. These are personal planning preferences, not medical recommendations. Recorded walking activity updates your daily progress.</p>
 
                 <div class="profile-fields-grid goal-fields-grid">
                   <section class="goal-editor" aria-labelledby="walking-goal-heading">
