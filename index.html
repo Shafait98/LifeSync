@@ -84,7 +84,7 @@
                 <div class="card-icon activity-icon" aria-hidden="true">◷</div>
                 <div class="card-heading"><h3>Activity</h3></div>
                 <p class="card-description" id="walking-goal-summary" aria-live="polite">No walking goal set. Choose one in Profile.</p>
-                <p class="activity-card-summary" id="activity-dashboard-summary" aria-live="polite">No walking activity logged yet.</p>
+                <p class="activity-card-summary" id="activity-dashboard-summary" aria-live="polite" hidden></p>
                 <a class="card-link" href="#activity">Explore activity <span aria-hidden="true">→</span></a>
               </article>
               <article class="dashboard-card overview-card">
@@ -131,13 +131,13 @@
                     <div class="activity-fields-grid">
                       <div class="form-field form-field-wide">
                         <label for="activity-date">Activity date</label>
-                        <input id="activity-date" name="date" type="date" required aria-describedby="activity-date-error">
+                        <input id="activity-date" name="date" type="date" min="2000-01-01" required aria-describedby="activity-date-error">
                         <p class="field-error" id="activity-date-error" hidden></p>
                       </div>
 
                       <div class="form-field">
                         <label for="activity-steps">Steps <span class="optional-label">Optional</span></label>
-                        <input id="activity-steps" name="steps" type="number" inputmode="numeric" min="1" max="100000" step="1" placeholder="Enter steps" aria-describedby="activity-steps-help activity-steps-error">
+                        <input id="activity-steps" name="steps" type="number" inputmode="numeric" min="1" max="100000" step="1" placeholder="Enter steps" aria-describedby="activity-steps-help activity-steps-error activity-measurements-error">
                         <p class="field-help" id="activity-steps-help">Leave empty if you do not have a step count.</p>
                         <p class="field-error" id="activity-steps-error" hidden></p>
                       </div>
@@ -145,7 +145,7 @@
                       <div class="form-field">
                         <label for="activity-distance">Distance <span class="optional-label">Optional</span></label>
                         <div class="input-with-unit">
-                          <input id="activity-distance" name="distance" type="number" inputmode="decimal" min="0.01" max="1000" step="any" placeholder="Enter distance" aria-describedby="activity-distance-help activity-distance-error">
+                          <input id="activity-distance" name="distance" type="number" inputmode="decimal" min="0.01" max="1000" step="any" placeholder="Enter distance" aria-describedby="activity-distance-help activity-distance-error activity-measurements-error">
                           <select id="activity-distance-unit" name="distanceUnit" aria-label="Distance unit">
                             <option value="km">km</option>
                             <option value="mi">mi</option>
@@ -155,12 +155,13 @@
                         <p class="field-error" id="activity-distance-error" hidden></p>
                       </div>
                     </div>
+                    <p class="field-error" id="activity-measurements-error" hidden></p>
 
                     <div class="activity-form-footer">
                       <p class="privacy-note"><span aria-hidden="true">◈</span> Activity records will be stored in this browser.</p>
-                      <button class="button button-primary" id="save-activity-button" type="submit" disabled>Save activity</button>
+                      <button class="button button-primary" id="save-activity-button" type="submit">Save activity</button>
                     </div>
-                    <p class="form-status" id="activity-form-status" role="status" aria-live="polite">Activity logging will be enabled in Stage 3.</p>
+                    <p class="form-status" id="activity-form-status" role="status" aria-live="polite">Choose a date and enter steps, distance, or both.</p>
                   </fieldset>
                 </form>
 
@@ -168,28 +169,27 @@
                   <p class="eyebrow">Your selected day</p>
                   <h3 id="daily-activity-title">Daily activity</h3>
                   <p class="activity-summary-date" id="daily-activity-date">Choose a date to review activity.</p>
-                  <p id="daily-activity-empty" class="activity-empty-state">Save a daily entry to see activity and goal comparison here.</p>
+                  <p id="daily-activity-empty" class="activity-empty-state">No activity has been recorded for this date.</p>
                   <div id="daily-activity-results" class="activity-results" hidden>
                     <dl class="activity-result-list">
                       <div><dt>Steps recorded</dt><dd id="daily-steps-result">—</dd></div>
                       <div><dt>Distance recorded</dt><dd id="daily-distance-result">—</dd></div>
-                      <div><dt>Daily goal</dt><dd id="daily-goal-result">—</dd></div>
-                      <div><dt>Remaining</dt><dd id="daily-remaining-result">—</dd></div>
                     </dl>
-                    <div class="activity-progress-panel">
+                  </div>
+                  <div id="daily-goal-progress-panel" class="activity-progress-panel" hidden>
                       <label for="daily-goal-progress">Goal completed</label>
                       <progress id="daily-goal-progress" max="100" value="0">0%</progress>
                       <p id="daily-progress-label">Progress will appear when activity and a matching goal are available.</p>
-                    </div>
                   </div>
                 </section>
 
                 <section class="activity-history" aria-labelledby="activity-history-title">
-                  <div class="section-heading">
+                  <div class="activity-history-heading">
                     <div>
                       <p class="eyebrow">Your past records</p>
                       <h3 id="activity-history-title">Activity history</h3>
                     </div>
+                    <button class="button button-secondary" id="clear-activity-history-button" type="button" disabled>Clear history</button>
                   </div>
                   <p id="activity-history-empty" class="activity-empty-state">Saved daily activity will appear here.</p>
                   <ol id="activity-history-list" class="activity-history-list" aria-label="Saved walking activity by date" hidden></ol>

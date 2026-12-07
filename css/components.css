@@ -575,6 +575,64 @@
   margin-bottom: 0;
 }
 
+.activity-history-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.activity-history-heading .eyebrow {
+  margin-bottom: 0.35rem;
+}
+
+.activity-history-item {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.75rem;
+  border: 1px solid var(--color-border);
+  border-radius: 0.65rem;
+}
+
+.activity-history-item.is-selected {
+  border-color: var(--color-accent);
+}
+
+.activity-history-edit {
+  display: grid;
+  justify-items: start;
+  gap: 0.25rem;
+  min-width: 0;
+  padding: 0.2rem;
+  border: 0;
+  color: var(--color-text);
+  text-align: left;
+  background: transparent;
+  cursor: pointer;
+}
+
+.activity-history-date {
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.activity-history-summary {
+  color: var(--color-muted);
+  font-size: 0.78rem;
+}
+
+.activity-history-actions {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.activity-history-delete {
+  padding: 0.45rem 0.65rem;
+  font-size: 0.75rem;
+}
+
 .activity-history-list {
   display: grid;
   gap: 0.75rem;

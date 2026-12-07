@@ -3,6 +3,7 @@ import { initializeNavigation } from "./navigation.js";
 import { initializeTheme } from "./theme.js";
 import { initializeProfileForm } from "./profile-form.js";
 import { initializeGoalsForm } from "./goals-form.js";
+import { initializeActivityForm } from "./activity-form.js";
 
 function initializeApp() {
   initializeTheme();
@@ -10,6 +11,7 @@ function initializeApp() {
   displayCurrentDate();
   initializeProfileForm();
   initializeGoalsForm();
+  initializeActivityForm();
 }
 
 initializeApp();

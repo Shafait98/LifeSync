@@ -2,15 +2,27 @@ const METERS_PER_KILOMETRE = 1000;
 const METERS_PER_MILE = 1609.344;
 const MILLILITRES_PER_LITRE = 1000;
 
+/** Convert a supported distance measurement to metres. */
+export function distanceToMeters(value, unit) {
+  if (unit === "km") return value * METERS_PER_KILOMETRE;
+  if (unit === "mi") return value * METERS_PER_MILE;
+  return NaN;
+}
+
+/** Convert a normalized distance in metres to kilometres or miles. */
+export function metersToDistance(meters, unit) {
+  if (unit === "km") return meters / METERS_PER_KILOMETRE;
+  if (unit === "mi") return meters / METERS_PER_MILE;
+  return NaN;
+}
+
 /** Convert the user's displayed walking target into the unit stored in Local Storage. */
 export function toStoredWalkingGoal(type, displayedTarget, distanceUnit) {
   if (type === "steps") {
     return { type: "steps", targetSteps: displayedTarget };
   }
 
-  const targetMeters = distanceUnit === "km"
-    ? displayedTarget * METERS_PER_KILOMETRE
-    : displayedTarget * METERS_PER_MILE;
+  const targetMeters = distanceToMeters(displayedTarget, distanceUnit);
 
   return { type: "distance", targetMeters, displayUnit: distanceUnit };
 }
@@ -20,14 +32,12 @@ export function toDisplayedWalkingTarget(goal) {
   if (!goal) return "";
   if (goal.type === "steps") return goal.targetSteps;
 
-  const divisor = goal.displayUnit === "km" ? METERS_PER_KILOMETRE : METERS_PER_MILE;
-  return goal.targetMeters / divisor;
+  return metersToDistance(goal.targetMeters, goal.displayUnit);
 }
 
 /** Keep the same walking distance when the user switches between km and miles. */
 export function convertWalkingDistance(value, fromUnit, toUnit) {
-  const targetMeters = fromUnit === "km" ? value * METERS_PER_KILOMETRE : value * METERS_PER_MILE;
-  return toUnit === "km" ? targetMeters / METERS_PER_KILOMETRE : targetMeters / METERS_PER_MILE;
+  return metersToDistance(distanceToMeters(value, fromUnit), toUnit);
 }
 
 /** Convert the selected hydration unit into the normalized millilitre value. */

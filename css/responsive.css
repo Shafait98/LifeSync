@@ -53,6 +53,17 @@
 }
 
 @media (max-width: 540px) {
+  .activity-history-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .activity-history-item {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 0.5rem;
+    padding: 0.6rem;
+  }
+
   .main-area {
     padding-inline: 1rem;
   }
