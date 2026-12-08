@@ -80,7 +80,7 @@ function getProgressMessage(progress, goalStatus, activityStatus, selectedDate) 
   return percent;
 }
 
-function renderActivityProgressPanel(record, progress, goalStatus, activityStatus, selectedDate, goal) {
+function renderActivityProgressPanel(progress, goalStatus, activityStatus, selectedDate, goal) {
   const panel = document.getElementById("daily-goal-progress-panel");
   const targetElement = document.getElementById("daily-goal-target");
   const progressElement = document.getElementById("daily-goal-progress");
@@ -138,7 +138,6 @@ export function refreshActivitySummaries(selectedDate = getLocalDateKey()) {
     ? calculateWalkingProgress(goal, selectedRecord)
     : { status: "invalid-date" };
   renderActivityProgressPanel(
-    selectedRecord,
     selectedProgress,
     goals.status,
     activities.status,
@@ -146,9 +145,11 @@ export function refreshActivitySummaries(selectedDate = getLocalDateKey()) {
     goal,
   );
 
-  if (selectedDateValid && dateToSummarize === today) {
-    renderDailyActivityRecord(todayRecord, dateToSummarize, activities.status === "invalid"
+  renderDailyActivityRecord(
+    selectedDateValid ? selectedRecord : null,
+    selectedDateValid ? dateToSummarize : "",
+    activities.status === "invalid"
       ? "Saved activity data could not be read. Clear activity history to recover it."
-      : "No activity has been recorded for this date.");
-  }
+      : "No activity has been recorded for this date.",
+  );
 }

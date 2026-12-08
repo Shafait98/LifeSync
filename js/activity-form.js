@@ -7,7 +7,7 @@ import {
 import { formatDateKey, getLocalDateKey } from "./date.js";
 import { metersToDistance, convertWalkingDistance } from "./goal-units.js";
 import { validateActivity } from "./activity-validation.js";
-import { renderActivityHistory, renderDailyActivityRecord } from "./activity-history.js";
+import { renderActivityHistory } from "./activity-history.js";
 import { refreshActivitySummaries } from "./activity-dashboard.js";
 
 const HISTORY_EMPTY_MESSAGE = "Saved daily activity will appear here.";
@@ -80,11 +80,6 @@ function initializeActivityForm() {
   }
 
   function renderAll(emptyMessage = HISTORY_EMPTY_MESSAGE) {
-    renderDailyActivityRecord(
-      activityForDate(dateInput.value),
-      dateInput.value,
-      hasUnreadableData ? "Saved activity data could not be read. Clear activity history to recover it." : "No activity has been recorded for this date.",
-    );
     renderActivityHistory(records, dateInput.value, emptyMessage);
     if (clearButton) clearButton.disabled = records.length === 0 && !hasUnreadableData;
     refreshActivitySummaries(dateInput.value);
@@ -106,13 +101,15 @@ function initializeActivityForm() {
     updateSaveAvailability();
   }
 
-  function refreshRecords(message) {
+  function refreshRecords(message, shouldRender = true) {
     const loaded = loadActivityRecords();
     hasUnreadableData = loaded.status === "invalid";
     records = loaded.records;
-    renderAll(hasUnreadableData
-      ? "Activity storage could not be read. Clear activity history to recover and start fresh."
-      : HISTORY_EMPTY_MESSAGE);
+    if (shouldRender) {
+      renderAll(hasUnreadableData
+        ? "Activity storage could not be read. Clear activity history to recover and start fresh."
+        : HISTORY_EMPTY_MESSAGE);
+    }
     if (message) setStatus(message, hasUnreadableData ? "error" : "");
   }
 
@@ -229,7 +226,7 @@ function initializeActivityForm() {
     setStatus("Activity history cleared.", "success");
   });
 
-  refreshRecords();
+  refreshRecords("", false);
   fillForm(activityForDate(today));
   renderAll();
   setStatus(hasUnreadableData
