@@ -4,6 +4,7 @@ import { initializeTheme } from "./theme.js";
 import { initializeProfileForm } from "./profile-form.js";
 import { initializeGoalsForm } from "./goals-form.js";
 import { initializeActivityForm } from "./activity-form.js";
+import { initializeHydrationForm } from "./hydration-form.js";
 
 function initializeApp() {
   initializeTheme();
@@ -12,6 +13,7 @@ function initializeApp() {
   initializeProfileForm();
   initializeGoalsForm();
   initializeActivityForm();
+  initializeHydrationForm();
 }
 
 initializeApp();

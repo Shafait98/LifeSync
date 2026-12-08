@@ -91,6 +91,9 @@
                 <div class="card-icon hydration-icon" aria-hidden="true">♢</div>
                 <div class="card-heading"><h3>Hydration</h3></div>
                 <p class="card-description" id="hydration-goal-summary" aria-live="polite">No hydration goal set. Choose one in Profile.</p>
+                <p class="hydration-dashboard-summary" id="hydration-dashboard-summary" role="status" aria-live="polite">Today's intake and progress will appear when hydration logging is available.</p>
+                <div class="hydration-dashboard-progress is-placeholder" aria-hidden="true"><span></span></div>
+                <p class="hydration-dashboard-note">Progress preview only. No hydration records are loaded or saved yet.</p>
                 <a class="card-link" href="#hydration">Explore hydration <span aria-hidden="true">→</span></a>
               </article>
               <article class="dashboard-card overview-card">
@@ -198,9 +201,87 @@
                 </section>
               </div>
             </section>
-            <section class="feature-placeholder" id="hydration" aria-labelledby="hydration-title" tabindex="-1">
-              <div class="feature-placeholder-icon hydration-icon" aria-hidden="true">♢</div>
-              <div><p class="eyebrow">Coming in a future milestone</p><h2 id="hydration-title">Hydration</h2><p>A place to record and review water intake.</p></div>
+            <section class="hydration-section" id="hydration" aria-labelledby="hydration-title" tabindex="-1">
+              <header class="hydration-section-heading">
+                <div>
+                  <p class="eyebrow">Daily wellness</p>
+                  <h2 id="hydration-title">Hydration</h2>
+                  <p>Record your water intake throughout the day and compare it with your personal hydration goal.</p>
+                </div>
+                <div class="form-field hydration-date-field">
+                  <label for="hydration-date">Selected day</label>
+                  <input id="hydration-date" name="date" form="hydration-intake-form" type="date" min="2000-01-01" required aria-describedby="hydration-date-help">
+                  <p class="field-help" id="hydration-date-help">Choose the local date for this summary and intake.</p>
+                  <p class="hydration-selected-date" id="hydration-selected-date" aria-live="polite">Choose a date to preview.</p>
+                </div>
+              </header>
+
+              <div class="hydration-layout">
+                <section class="hydration-summary-card" aria-labelledby="hydration-summary-title">
+                  <div class="hydration-card-heading">
+                    <div>
+                      <p class="eyebrow">Selected day <span id="hydration-summary-date">—</span></p>
+                      <h3 id="hydration-summary-title">Daily hydration summary</h3>
+                    </div>
+                    <span class="hydration-preview-badge">Illustrative preview · not saved data</span>
+                  </div>
+                  <p class="hydration-preview-note" role="note">The figures below demonstrate the layout only. They are not your intake or configured goal.</p>
+                  <dl class="hydration-summary-metrics">
+                    <div><dt>Water recorded</dt><dd>1,250 <span>mL</span></dd></div>
+                    <div><dt>Daily goal</dt><dd>2,000 <span>mL</span></dd></div>
+                    <div><dt>Remaining</dt><dd>750 <span>mL</span></dd></div>
+                    <div><dt>Completion</dt><dd>62.5<span>%</span></dd></div>
+                  </dl>
+                  <div class="hydration-preview-progress" data-progress-state="in-progress">
+                    <div class="hydration-progress-heading"><span>Example progress</span><strong>62.5%</strong></div>
+                    <progress id="hydration-progress-preview" max="100" value="62.5" aria-label="Illustrative example only, not saved hydration progress">62.5%</progress>
+                    <p class="hydration-progress-message">In this example, the daily goal is still in progress.</p>
+                  </div>
+                </section>
+
+                <form class="hydration-entry-card" id="hydration-intake-form" novalidate>
+                  <div class="hydration-card-heading">
+                    <div>
+                      <p class="eyebrow">Manual entry</p>
+                      <h3 id="hydration-entry-title">Add water intake</h3>
+                    </div>
+                    <span class="feature-placeholder-icon hydration-icon" aria-hidden="true">♢</span>
+                  </div>
+                  <fieldset class="hydration-fieldset">
+                    <legend>Intake details</legend>
+                    <div class="form-field">
+                      <label for="hydration-amount">Amount</label>
+                      <div class="input-with-unit">
+                        <input id="hydration-amount" name="amount" type="number" inputmode="numeric" min="1" max="5000" step="1" placeholder="Enter an amount" required aria-describedby="hydration-amount-help hydration-amount-error">
+                        <select id="hydration-unit" name="unit" aria-label="Intake unit">
+                          <option value="ml">mL</option>
+                          <option value="l">L</option>
+                        </select>
+                      </div>
+                      <p class="field-help" id="hydration-amount-help">Enter 1–5,000 whole mL, or choose L for 0.001 L increments.</p>
+                      <p class="field-error" id="hydration-amount-error" hidden></p>
+                    </div>
+                    <div class="hydration-form-footer">
+                      <button class="button button-primary" id="add-hydration-button" type="submit" disabled>Add Intake</button>
+                      <p class="form-status" id="hydration-form-status" role="status" aria-live="polite">Saving will be available after hydration record management is implemented. Nothing is saved in this preview.</p>
+                    </div>
+                  </fieldset>
+                </form>
+
+                <section class="hydration-history-card" aria-labelledby="hydration-history-title">
+                  <div class="hydration-card-heading">
+                    <div>
+                      <p class="eyebrow">Selected day</p>
+                      <h3 id="hydration-history-title">Intake history</h3>
+                    </div>
+                  </div>
+                  <div class="hydration-history-empty" id="hydration-history-empty">
+                    <span class="hydration-history-empty-icon hydration-icon" aria-hidden="true">♢</span>
+                    <h4>No water intake recorded</h4>
+                    <p>Hydration history will appear here after intake logging is enabled.</p>
+                  </div>
+                </section>
+              </div>
             </section>
             <section class="feature-placeholder" id="tasks" aria-labelledby="tasks-title" tabindex="-1">
               <div class="feature-placeholder-icon tasks-icon" aria-hidden="true">✓</div>

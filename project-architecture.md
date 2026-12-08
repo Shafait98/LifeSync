@@ -29,7 +29,8 @@ LifeSync/
     ├── activity-form.js
     ├── activity-history.js
     ├── activity-progress.js
-    └── activity-dashboard.js
+    ├── activity-dashboard.js
+    └── hydration-form.js
 ```
 
 ## Activity & Walking Tracker
@@ -40,7 +41,7 @@ Activity entries are user-entered. LifeSync does not read a device step counter 
 
 ## Milestone 04 Proposal — Hydration Tracker
 
-**Status: architecture proposal only; implementation has not started.** The Hydration navigation target, dashboard card, and existing placeholder section will be reused. No second hydration goal will be created.
+**Status: architecture approved; Stage 2 interface implemented.** Intake persistence, record management, and hydration progress are not implemented yet. The Hydration navigation target and dashboard card are reused; no second hydration goal is created.
 
 ### Intake storage
 
@@ -75,6 +76,8 @@ Add these modules, keeping the current data/form/render/progress boundaries:
 - `hydration-history.js` renders the selected date's entries and empty state using DOM text APIs, with accessible edit/delete buttons.
 - `hydration-progress.js` is a DOM-free function that sums the selected day's validated `amountMl` values and compares the total with the supplied goal.
 - `hydration-dashboard.js` reads hydration records and the existing goal, then renders the selected-day summary and current-day dashboard card. It refreshes after intake changes and hydration-goal changes.
+
+At the end of Stage 2, `hydration-form.js` only initializes the local date preview and updates amount input constraints and unit presentation. It does not save or load hydration data.
 
 `app.js` initializes the hydration form. The form calls the hydration dashboard refresh after create, edit, delete, and clear actions. `goals-form.js` calls that same refresh after saving or resetting goals. The dashboard module imports `loadGoals()` and reads `goals.hydration`; it does not write or duplicate goal data. These imports flow toward data and rendering modules, not back into the form modules, avoiding circular imports.
 
