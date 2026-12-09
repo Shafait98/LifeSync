@@ -162,6 +162,21 @@
     flex-direction: column;
   }
 
+  .hydration-history-item,
+  .hydration-history-footer {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .hydration-history-actions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .hydration-history-footer .button {
+    width: 100%;
+  }
+
   .activity-fields-grid {
     grid-template-columns: minmax(0, 1fr);
   }

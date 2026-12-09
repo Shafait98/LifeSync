@@ -91,9 +91,8 @@
                 <div class="card-icon hydration-icon" aria-hidden="true">♢</div>
                 <div class="card-heading"><h3>Hydration</h3></div>
                 <p class="card-description" id="hydration-goal-summary" aria-live="polite">No hydration goal set. Choose one in Profile.</p>
-                <p class="hydration-dashboard-summary" id="hydration-dashboard-summary" role="status" aria-live="polite">Today's intake and progress will appear when hydration logging is available.</p>
-                <div class="hydration-dashboard-progress is-placeholder" aria-hidden="true"><span></span></div>
-                <p class="hydration-dashboard-note">Progress preview only. No hydration records are loaded or saved yet.</p>
+                <p class="hydration-dashboard-summary" id="hydration-dashboard-summary" role="status" aria-live="polite">Hydration entries can be recorded. Daily totals are not calculated yet.</p>
+                <p class="hydration-dashboard-note">Daily totals and goal progress will appear in the next stage.</p>
                 <a class="card-link" href="#hydration">Explore hydration <span aria-hidden="true">→</span></a>
               </article>
               <article class="dashboard-card overview-card">
@@ -210,7 +209,7 @@
                 </div>
                 <div class="form-field hydration-date-field">
                   <label for="hydration-date">Selected day</label>
-                  <input id="hydration-date" name="date" form="hydration-intake-form" type="date" min="2000-01-01" required aria-describedby="hydration-date-help">
+                  <input id="hydration-date" name="date" form="hydration-intake-form" type="date" min="2000-01-01" required aria-describedby="hydration-date-help hydration-date-error">
                   <p class="field-help" id="hydration-date-help">Choose the local date for this summary and intake.</p>
                   <p class="hydration-selected-date" id="hydration-selected-date" aria-live="polite">Choose a date to preview.</p>
                 </div>
@@ -223,20 +222,8 @@
                       <p class="eyebrow">Selected day <span id="hydration-summary-date">—</span></p>
                       <h3 id="hydration-summary-title">Daily hydration summary</h3>
                     </div>
-                    <span class="hydration-preview-badge">Illustrative preview · not saved data</span>
                   </div>
-                  <p class="hydration-preview-note" role="note">The figures below demonstrate the layout only. They are not your intake or configured goal.</p>
-                  <dl class="hydration-summary-metrics">
-                    <div><dt>Water recorded</dt><dd>1,250 <span>mL</span></dd></div>
-                    <div><dt>Daily goal</dt><dd>2,000 <span>mL</span></dd></div>
-                    <div><dt>Remaining</dt><dd>750 <span>mL</span></dd></div>
-                    <div><dt>Completion</dt><dd>62.5<span>%</span></dd></div>
-                  </dl>
-                  <div class="hydration-preview-progress" data-progress-state="in-progress">
-                    <div class="hydration-progress-heading"><span>Example progress</span><strong>62.5%</strong></div>
-                    <progress id="hydration-progress-preview" max="100" value="62.5" aria-label="Illustrative example only, not saved hydration progress">62.5%</progress>
-                    <p class="hydration-progress-message">In this example, the daily goal is still in progress.</p>
-                  </div>
+                  <p class="hydration-preview-note">Your daily total and goal progress will appear in the next stage. Individual intake records are saved below.</p>
                 </section>
 
                 <form class="hydration-entry-card" id="hydration-intake-form" novalidate>
@@ -249,6 +236,7 @@
                   </div>
                   <fieldset class="hydration-fieldset">
                     <legend>Intake details</legend>
+                    <p class="field-error hydration-date-error" id="hydration-date-error" hidden></p>
                     <div class="form-field">
                       <label for="hydration-amount">Amount</label>
                       <div class="input-with-unit">
@@ -262,8 +250,8 @@
                       <p class="field-error" id="hydration-amount-error" hidden></p>
                     </div>
                     <div class="hydration-form-footer">
-                      <button class="button button-primary" id="add-hydration-button" type="submit" disabled>Add Intake</button>
-                      <p class="form-status" id="hydration-form-status" role="status" aria-live="polite">Saving will be available after hydration record management is implemented. Nothing is saved in this preview.</p>
+                      <button class="button button-primary" id="add-hydration-button" type="submit" disabled>Add intake</button>
+                      <p class="form-status" id="hydration-form-status" role="status" aria-live="polite">Add an intake for the selected day. Each entry is saved separately.</p>
                     </div>
                   </fieldset>
                 </form>
@@ -277,8 +265,13 @@
                   </div>
                   <div class="hydration-history-empty" id="hydration-history-empty">
                     <span class="hydration-history-empty-icon hydration-icon" aria-hidden="true">♢</span>
-                    <h4>No water intake recorded</h4>
-                    <p>Hydration history will appear here after intake logging is enabled.</p>
+                    <h4 id="hydration-history-empty-title">No water intake recorded</h4>
+                    <p id="hydration-history-empty-message">Intake records for this day will appear here.</p>
+                  </div>
+                  <ul class="hydration-history-list" id="hydration-history-list" aria-label="Water intake records for selected day" hidden></ul>
+                  <div class="hydration-history-footer">
+                    <p class="field-help">Logged time shows when this record was entered.</p>
+                    <button class="button button-secondary" id="clear-hydration-history-button" type="button" hidden>Clear hydration history</button>
                   </div>
                 </section>
               </div>
