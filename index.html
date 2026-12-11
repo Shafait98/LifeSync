@@ -75,8 +75,12 @@
                 <div class="card-icon hydration-icon" aria-hidden="true">♢</div>
                 <div class="card-heading"><h3>Hydration</h3></div>
                 <p class="card-description" id="hydration-goal-summary" aria-live="polite">No hydration goal set. Choose one in Profile.</p>
-                <p class="hydration-dashboard-summary" id="hydration-dashboard-summary" role="status" aria-live="polite">Hydration entries can be recorded. Daily totals are not calculated yet.</p>
-                <p class="hydration-dashboard-note">Daily totals and goal progress will appear in the next stage.</p>
+                <p class="hydration-dashboard-summary" id="hydration-dashboard-summary" role="status" aria-live="polite">Loading today's hydration summary…</p>
+                <div class="hydration-dashboard-progress" id="hydration-dashboard-progress" role="progressbar" aria-label="Today's hydration goal progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" hidden>
+                  <span id="hydration-dashboard-progress-fill"></span>
+                </div>
+                <p class="hydration-dashboard-note" id="hydration-dashboard-note">Daily hydration progress will appear here.</p>
+                <a class="card-link hydration-dashboard-goal-link" id="hydration-dashboard-goal-link" href="#profile" hidden>Set a hydration goal <span aria-hidden="true">→</span></a>
                 <a class="card-link" href="#hydration">Explore hydration <span aria-hidden="true">→</span></a>
               </article>
               <article class="dashboard-card overview-card">
@@ -206,7 +210,19 @@
                       <h3 id="hydration-summary-title">Daily hydration summary</h3>
                     </div>
                   </div>
-                  <p class="hydration-preview-note">Your daily total and goal progress will appear in the next stage. Individual intake records are saved below.</p>
+                  <dl class="hydration-summary-metrics">
+                    <div><dt>Water recorded</dt><dd id="hydration-total-value">—</dd></div>
+                    <div><dt>Daily goal</dt><dd id="hydration-goal-value">—</dd></div>
+                    <div><dt>Remaining</dt><dd id="hydration-remaining-value">—</dd></div>
+                    <div><dt>Completion</dt><dd id="hydration-completion-value">—</dd></div>
+                  </dl>
+                  <div class="hydration-progress-area">
+                    <div class="hydration-progress-track" id="hydration-progress-bar" role="progressbar" aria-label="Hydration goal progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" hidden>
+                      <span id="hydration-progress-fill"></span>
+                    </div>
+                    <p class="hydration-progress-message" id="hydration-progress-message" role="status" aria-live="polite">Hydration progress will appear here.</p>
+                    <a class="card-link hydration-goal-setup-link" id="hydration-goal-setup-link" href="#profile" hidden>Set a hydration goal <span aria-hidden="true">→</span></a>
+                  </div>
                 </section>
 
                 <form class="hydration-entry-card" id="hydration-intake-form" novalidate>

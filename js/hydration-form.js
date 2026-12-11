@@ -8,6 +8,7 @@ import { formatDateKey, getLocalDateKey } from "./date.js";
 import { convertHydrationAmount } from "./goal-units.js";
 import { renderHydrationHistory } from "./hydration-history.js";
 import { validateHydrationInput } from "./hydration-validation.js";
+import { refreshHydrationViews } from "./hydration-dashboard.js";
 
 const UNIT_RULES = {
   ml: { min: "1", max: "5000", step: "1", inputMode: "numeric", help: "Enter 1–5,000 whole mL." },
@@ -126,6 +127,7 @@ export function initializeHydrationForm() {
     renderHydrationHistory(records, dateInput.value, { invalid: storageIsInvalid });
     validateForm();
     setStatus("Selected day changed. Add a new intake or edit a saved record.");
+    refreshHydrationViews(dateInput.value);
   });
 
   amountInput.addEventListener("input", validateForm);
@@ -156,7 +158,10 @@ export function initializeHydrationForm() {
 
     const saved = saveHydrationRecord(result.intake, editingRecordId);
     if (!saved.success) {
-      if (saved.reason === "invalid-data") refreshHistory();
+      if (saved.reason === "invalid-data") {
+        refreshHistory();
+        refreshHydrationViews(dateInput.value);
+      }
       else setStatus("Intake could not be saved. Check browser storage and try again.", "error");
       return;
     }
@@ -167,6 +172,7 @@ export function initializeHydrationForm() {
     saveButton.textContent = "Add intake";
     refreshHistory(`${wasEditing ? "Intake updated" : "Intake added"}: ${saved.record.amountMl.toLocaleString()} mL for ${formatDateKey(saved.record.date)}.`);
     validateForm();
+    refreshHydrationViews(dateInput.value);
   });
 
   historyList.addEventListener("click", (event) => {
@@ -183,12 +189,16 @@ export function initializeHydrationForm() {
       && window.confirm(`Delete the ${record.amountMl.toLocaleString()} mL intake from ${formatDateKey(record.date)}?`)) {
       const deleted = deleteHydrationRecord(record.id);
       if (!deleted.success) {
-        if (deleted.reason === "invalid-data") refreshHistory();
+        if (deleted.reason === "invalid-data") {
+          refreshHistory();
+          refreshHydrationViews(dateInput.value);
+        }
         else setStatus("Intake could not be deleted. Please try again.", "error");
         return;
       }
       if (editingRecordId === record.id) clearEditingState();
       refreshHistory(`Intake from ${formatDateKey(record.date)} deleted.`);
+      refreshHydrationViews(dateInput.value);
     }
   });
 
@@ -210,6 +220,7 @@ export function initializeHydrationForm() {
     clearButton.hidden = true;
     validateForm();
     setStatus("Hydration history cleared. Other LifeSync data was left unchanged.", "success");
+    refreshHydrationViews(dateInput.value);
   });
 
   updateDateLabels();

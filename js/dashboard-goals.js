@@ -19,15 +19,15 @@ function getWalkingSummary(goal) {
 
 function getHydrationSummary(goal) {
   if (!goal) {
-    return "No hydration goal set. Choose one in Profile.";
+    return "No hydration goal set. Choose one in Profile & Goals.";
   }
 
   const target = toDisplayedHydrationTarget(goal);
   const unitLabel = goal.displayUnit === "l" ? "L" : "mL";
-  return `Daily goal: ${formatTarget(target)} ${unitLabel}. Intake tracking is not available yet.`;
+  return `Daily goal: ${formatTarget(target)} ${unitLabel}.`;
 }
 
-/** Update the two dashboard summaries from saved goals; never show fabricated progress. */
+/** Update the concise goal labels shown in the Dashboard overview cards. */
 export function renderDashboardGoals(goals, storageStatus = "saved") {
   const walkingSummary = document.querySelector("#walking-goal-summary");
   const hydrationSummary = document.querySelector("#hydration-goal-summary");

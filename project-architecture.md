@@ -33,7 +33,9 @@ LifeSync/
     ├── hydration-validation.js
     ├── hydration-data.js
     ├── hydration-form.js
-    └── hydration-history.js
+    ├── hydration-history.js
+    ├── hydration-progress.js
+    └── hydration-dashboard.js
 ```
 
 ## Navigation & Page Views
@@ -46,7 +48,7 @@ The app uses a single shared header and a set of separate page sections in `inde
 
 The visual system uses Warm Sand CSS variables in `style.css`, reusable shared components in `components.css`, and responsive header, menu, and feature layouts in `responsive.css`. Feature accents distinguish the dashboard, activity, hydration, tasks, study, and mood while preserving a shared light/dark theme.
 
-**Navigation redesign status:** implemented with separate hash-routed page views. Activity and Hydration forms retain their existing modules and storage keys. Tasks, Study, and Mood remain placeholders. Hydration daily totals and dashboard progress remain planned for Stage 4.
+**Navigation redesign status:** implemented with separate hash-routed page views. Activity and Hydration forms retain their existing modules and storage keys. Tasks, Study, and Mood remain placeholders. Hydration daily totals and dashboard progress are implemented for Stage 4.
 
 ## Activity & Walking Tracker
 
@@ -56,7 +58,7 @@ Activity entries are user-entered. LifeSync does not read a device step counter 
 
 ## Milestone 04 Proposal — Hydration Tracker
 
-**Status: architecture approved; Stage 2 interface and Stage 3 intake records implemented.** Daily progress calculations and dashboard integration remain planned. The Hydration navigation target and dashboard card are reused; no second hydration goal is created.
+**Status: architecture approved; Stages 2–4 implemented.** Stage 2 provides the logging interface, Stage 3 provides intake records, and Stage 4 provides daily progress and dashboard integration. Stage 5 history review and complete testing remain. The Hydration navigation target and dashboard card are reused; no second hydration goal is created.
 
 ### Intake storage
 
@@ -89,12 +91,12 @@ Add these modules, keeping the current data/form/render/progress boundaries:
 - `hydration-data.js` reads and writes only `lifesync:hydration:v1`; it creates records, edits and deletes by record ID, loads the validated collection for date-based filtering, and clears hydration history.
 - `hydration-form.js` owns the intake form, date selection, editing state, confirmations, and user feedback.
 - `hydration-history.js` renders the selected date's entries and empty state using DOM text APIs, with accessible edit/delete buttons.
-- `hydration-progress.js` is a DOM-free function that sums the selected day's validated `amountMl` values and compares the total with the supplied goal.
-- `hydration-dashboard.js` reads hydration records and the existing goal, then renders the selected-day summary and current-day dashboard card. It refreshes after intake changes and hydration-goal changes.
+- `hydration-progress.js` provides DOM-free functions that sum valid `amountMl` values for an exact local date and compare that total with the supplied goal. It reports missing or invalid dates and goals separately, preserves the actual percentage, and caps only the visual bar at 100%.
+- `hydration-dashboard.js` reads hydration records and the existing goal, then renders the selected-day summary and current-day dashboard card. It refreshes after intake changes and hydration-goal changes, on route changes, on window focus, and when the page becomes visible. The selected Hydration date may be historical; the Dashboard always uses today's local date.
 
-`hydration-validation.js` validates form values and stored record shapes. `hydration-data.js` reads and writes only the hydration key, and refuses to overwrite invalid collections. `hydration-form.js` coordinates date selection, add/edit/delete actions, confirmation prompts, and accessible feedback. `hydration-history.js` renders selected-day entries using DOM text APIs. A confirmed clear action removes only the hydration key, including when stored data is corrupted. Daily totals, goal comparisons, and dashboard progress remain for Stage 4.
+`hydration-validation.js` validates form values and stored record shapes. `hydration-data.js` reads and writes only the hydration key, and refuses to overwrite invalid collections. `hydration-form.js` coordinates date selection, add/edit/delete actions, confirmation prompts, and accessible feedback. `hydration-history.js` renders selected-day entries using DOM text APIs. A confirmed clear action removes only the hydration key, including when stored data is corrupted. Stage 4 adds daily totals and goal comparisons without changing either storage structure.
 
-`app.js` initializes the hydration form. In Stage 3, the form refreshes its saved record list after create, edit, delete, and clear actions. Stage 4 will add dashboard refreshes after intake and hydration-goal changes. The dashboard module will import `loadGoals()` and read `goals.hydration`; it will not write or duplicate goal data. These imports flow toward data and rendering modules, not back into the form modules, avoiding circular imports.
+`app.js` initializes the hydration form and hydration dashboard. The form refreshes its saved record list and both progress views after create, edit, delete, and clear actions. The goals form refreshes progress after hydration-goal saves and goal resets. The dashboard module imports `loadGoals()` and reads `goals.hydration`; it does not write or duplicate goal data. These imports flow toward data and rendering modules, not back into the form modules, avoiding circular imports.
 
 ### Goal and progress behavior
 
@@ -130,7 +132,7 @@ Implement only after architecture approval, one stage at a time:
 
 1. **Stage 2 — Logging interface:** replace the placeholder and add responsive form, summary, and history structure; no persistence.
 2. **Stage 3 — Records and Local Storage:** validate and persist multiple daily records; support editing, deletion, and explicit recovery.
-3. **Stage 4 — Daily progress and dashboard:** sum normalized millilitres, use the existing hydration goal, and refresh both selected-day and current-day displays.
+3. **Stage 4 — Daily progress and dashboard (implemented):** sum normalized millilitres, use the existing hydration goal, and refresh both selected-day and current-day displays.
 4. **Stage 5 — History and complete testing:** verify dates, ordering, all record operations, data recovery, accessibility, themes, responsive widths, and regressions.
 
 Do not add weekly/monthly analytics, AI calls, external services, or native hydration integrations in this milestone. The existing `README.md` describes LifeSync as under development and does not need a milestone-status change for this proposal.
