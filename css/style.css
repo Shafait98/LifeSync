@@ -3,37 +3,47 @@
   font-family: "Segoe UI", "Aptos", Arial, sans-serif;
   font-synthesis: none;
   text-rendering: optimizeLegibility;
-  --color-page: #f7f6fb;
+  --color-page: #f5f1e9;
   --color-surface: #ffffff;
-  --color-surface-soft: #f1eef9;
+  --color-surface-soft: #e9e2d6;
   --color-sidebar: #ffffff;
-  --color-text: #262238;
-  --color-muted: #827e91;
-  --color-accent: #7656c9;
-  --color-accent-strong: #6241b7;
-  --color-accent-soft: #eee9fb;
-  --color-border: #eae7f0;
-  --color-shadow: rgb(40 31 75 / 6%);
-  --color-welcome: #eeebf8;
-  --color-focus: #9b7af0;
+  --color-text: #292d29;
+  --color-muted: #777b6e;
+  --color-accent: #829b78;
+  --color-accent-strong: #647c5b;
+  --color-accent-soft: #edf1e8;
+  --color-accent-soft-strong: #c7d6b9;
+  --color-accent-contrast: #253122;
+  --color-border: #e5ded2;
+  --color-shadow: rgb(57 50 37 / 7%);
+  --color-welcome: #e9e2d6;
+  --color-focus: #647c5b;
+  --color-dashboard: #829b78;
+  --color-activity: #c58b70;
+  --color-hydration: #83a9b5;
+  --color-tasks: #a3a66d;
+  --color-study: #a99bbf;
+  --color-mood: #c58f9a;
   --radius-card: 1rem;
 }
 
 :root[data-theme="dark"] {
   color-scheme: dark;
-  --color-page: #17151f;
-  --color-surface: #211e2b;
-  --color-surface-soft: #2c2739;
-  --color-sidebar: #1d1a26;
-  --color-text: #f0edf7;
-  --color-muted: #aaa4b9;
-  --color-accent: #b19aef;
-  --color-accent-strong: #c4b3f4;
-  --color-accent-soft: #38304d;
-  --color-border: #393444;
-  --color-shadow: rgb(0 0 0 / 18%);
-  --color-welcome: #2a2538;
-  --color-focus: #c5afff;
+  --color-page: #1d1e1a;
+  --color-surface: #282a25;
+  --color-surface-soft: #33352e;
+  --color-sidebar: #282a25;
+  --color-text: #f3f0e8;
+  --color-muted: #b1b4a8;
+  --color-accent: #a8ba9b;
+  --color-accent-strong: #c7d6b9;
+  --color-accent-soft: #30382d;
+  --color-accent-soft-strong: #46533f;
+  --color-accent-contrast: #20251e;
+  --color-border: #41433b;
+  --color-shadow: rgb(0 0 0 / 20%);
+  --color-welcome: #2b2e28;
+  --color-focus: #c7d6b9;
 }
 
 *,
@@ -46,6 +56,33 @@ html {
   min-width: 320px;
   scroll-behavior: smooth;
   scroll-padding-top: 1.5rem;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  clip-path: inset(50%);
+}
+
+.skip-link {
+  position: fixed;
+  z-index: 30;
+  top: 0.75rem;
+  left: 0.75rem;
+  padding: 0.65rem 0.9rem;
+  transform: translateY(-180%);
+  border-radius: 0.6rem;
+  background: var(--color-surface);
+  color: var(--color-text);
+  box-shadow: 0 4px 18px var(--color-shadow);
+}
+
+.skip-link:focus {
+  transform: translateY(0);
 }
 
 body {

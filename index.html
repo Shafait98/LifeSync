@@ -4,7 +4,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="description" content="LifeSync personal productivity and wellness dashboard">
-    <meta name="theme-color" content="#f7f6fb">
+    <meta name="theme-color" content="#F5F1E9">
     <title>LifeSync | Dashboard</title>
     <link rel="icon" href="data:,">
     <link rel="stylesheet" href="css/style.css">
@@ -13,57 +13,42 @@
     <script type="module" src="js/app.js"></script>
   </head>
   <body>
-    <div class="app-shell">
-      <aside class="sidebar" id="sidebar" aria-label="Main sidebar">
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <div class="app-shell">
+    <header class="app-header" aria-label="LifeSync header">
+      <div class="header-brand-area">
+        <button class="icon-button menu-toggle" id="menu-toggle" type="button" aria-label="Open navigation" aria-controls="primary-navigation" aria-expanded="false">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16" /></svg>
+        </button>
         <a class="brand" href="#dashboard" aria-label="LifeSync dashboard">
           <span class="brand-mark" aria-hidden="true">L</span>
-          <span>LifeSync</span>
+          <span class="brand-name">LifeSync</span>
+          <span class="brand-tagline">A little more in sync</span>
         </a>
-
-        <nav class="primary-navigation" aria-label="Primary navigation">
-          <p class="navigation-label">Workspace</p>
-          <ul>
-            <li><a class="navigation-link is-active" href="#dashboard" aria-current="page"><span class="nav-icon" aria-hidden="true">⌂</span>Dashboard</a></li>
-            <li><a class="navigation-link" href="#activity"><span class="nav-icon" aria-hidden="true">◷</span>Activity</a></li>
-            <li><a class="navigation-link" href="#hydration"><span class="nav-icon" aria-hidden="true">♢</span>Hydration</a></li>
-            <li><a class="navigation-link" href="#tasks"><span class="nav-icon" aria-hidden="true">✓</span>Tasks</a></li>
-            <li><a class="navigation-link" href="#study"><span class="nav-icon" aria-hidden="true">▤</span>Study</a></li>
-            <li><a class="navigation-link" href="#mood"><span class="nav-icon" aria-hidden="true">☻</span>Mood</a></li>
-            <li><a class="navigation-link" href="#profile"><span class="nav-icon" aria-hidden="true">◉</span>Profile</a></li>  
-          </ul>
-        </nav>
-
-        <div class="sidebar-note">
-          <span class="sidebar-note-icon" aria-hidden="true">✦</span>
-          <p>A little progress each day adds up.</p>
-        </div>
-        <p class="sidebar-caption">Your personal space</p>
-      </aside>
-
-      <div class="main-area">
-        <header class="topbar">
-          <div class="topbar-start">
-            <button class="icon-button menu-toggle" id="menu-toggle" type="button"
-              aria-label="Open navigation" aria-controls="sidebar" aria-expanded="false">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16" /></svg>
-            </button>
-            <div>
-              <p class="eyebrow">Your personal dashboard</p>
-              <h1 id="page-title">Dashboard</h1>
-            </div>
-          </div>
-          <div class="topbar-end">
-            <p class="current-date" id="current-date" aria-live="polite"></p>
-            <span class="topbar-divider" aria-hidden="true"></span>
-            <button class="icon-button theme-toggle" id="theme-toggle" type="button" aria-label="Switch to dark theme">
-              <svg class="theme-icon theme-icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg>
-              <svg class="theme-icon theme-icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.4 15.2A8.6 8.6 0 0 1 8.8 3.6 8.7 8.7 0 1 0 20.4 15.2Z"/></svg>
-            </button>
-          </div>
-        </header>
-
-        <main id="dashboard" aria-labelledby="page-title" tabindex="-1">
-          <section class="welcome-panel" aria-labelledby="welcome-title">
+      </div>
+      <nav class="primary-navigation" id="primary-navigation" aria-label="Primary navigation">
+        <ul>
+          <li><a class="navigation-link is-active" href="#dashboard" aria-current="page"><span class="nav-icon" aria-hidden="true">⌂</span><span>Dashboard</span></a></li>
+          <li><a class="navigation-link" href="#activity"><span class="nav-icon" aria-hidden="true">◷</span><span>Activity</span></a></li>
+          <li><a class="navigation-link" href="#hydration"><span class="nav-icon" aria-hidden="true">♢</span><span>Hydration</span></a></li>
+          <li><a class="navigation-link" href="#tasks"><span class="nav-icon" aria-hidden="true">✓</span><span>Tasks</span></a></li>
+          <li><a class="navigation-link" href="#study"><span class="nav-icon" aria-hidden="true">▤</span><span>Study</span></a></li>
+          <li><a class="navigation-link" href="#mood"><span class="nav-icon" aria-hidden="true">☻</span><span>Mood</span></a></li>
+        </ul>
+      </nav>
+      <div class="topbar-end">
+        <p class="current-date" id="current-date" aria-live="polite"></p>
+        <button class="icon-button theme-toggle" id="theme-toggle" type="button" aria-label="Switch to dark theme" title="Switch to dark theme">
+          <svg class="theme-icon theme-icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg>
+          <svg class="theme-icon theme-icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.4 15.2A8.6 8.6 0 0 1 8.8 3.6 8.7 8.7 0 1 0 20.4 15.2Z"/></svg>
+        </button>
+        <a class="profile-link" href="#profile" aria-label="Profile and settings"><span aria-hidden="true">◉</span><span>Profile</span></a>
+      </div>
+      <h1 class="visually-hidden" id="page-title">Dashboard</h1>
+    </header>
+    <main class="main-content" id="main-content" tabindex="-1">
+      <section class="dashboard-page page-view" id="dashboard" aria-labelledby="overview-title" tabindex="-1">
+        <section class="welcome-panel" aria-labelledby="welcome-title">
             <div class="welcome-copy">
               <p class="eyebrow">A fresh start, every day</p>
               <h2 id="welcome-title">Make space for what matters.</h2>
@@ -71,8 +56,7 @@
             </div>
             <div class="welcome-art" aria-hidden="true"><span class="welcome-orb"></span><span class="welcome-sparkle">✦</span></div>
           </section>
-
-          <section class="overview-section" aria-labelledby="overview-title">
+        <section class="overview-section" aria-labelledby="overview-title">
             <div class="section-heading">
               <div>
                 <p class="eyebrow">Your daily snapshot</p>
@@ -115,9 +99,8 @@
               </article>
             </div>
           </section>
-
-          <section class="feature-sections" aria-label="Feature sections">
-            <section class="activity-section" id="activity" aria-labelledby="activity-title" tabindex="-1">
+      </section>
+      <section class="activity-section page-view" id="activity" hidden aria-labelledby="activity-title" tabindex="-1">
               <header class="activity-section-heading">
                 <div>
                   <p class="eyebrow">Manual activity log</p>
@@ -200,12 +183,12 @@
                 </section>
               </div>
             </section>
-            <section class="hydration-section" id="hydration" aria-labelledby="hydration-title" tabindex="-1">
+      <section class="hydration-section page-view" id="hydration" hidden aria-labelledby="hydration-title" tabindex="-1">
               <header class="hydration-section-heading">
                 <div>
                   <p class="eyebrow">Daily wellness</p>
                   <h2 id="hydration-title">Hydration</h2>
-                  <p>Record your water intake throughout the day and compare it with your personal hydration goal.</p>
+                  <p>Record water intake throughout the day. Daily totals and goal comparisons are planned for a later stage.</p>
                 </div>
                 <div class="form-field hydration-date-field">
                   <label for="hydration-date">Selected day</label>
@@ -276,21 +259,19 @@
                 </section>
               </div>
             </section>
-            <section class="feature-placeholder" id="tasks" aria-labelledby="tasks-title" tabindex="-1">
+      <section class="feature-placeholder feature-page page-view" id="tasks" hidden aria-labelledby="tasks-title" tabindex="-1">
               <div class="feature-placeholder-icon tasks-icon" aria-hidden="true">✓</div>
               <div><p class="eyebrow">Coming in a future milestone</p><h2 id="tasks-title">Tasks</h2><p>A simple space to organize daily priorities.</p></div>
             </section>
-            <section class="feature-placeholder" id="study" aria-labelledby="study-title" tabindex="-1">
+      <section class="feature-placeholder feature-page page-view" id="study" hidden aria-labelledby="study-title" tabindex="-1">
               <div class="feature-placeholder-icon study-icon" aria-hidden="true">▤</div>
               <div><p class="eyebrow">Coming in a future milestone</p><h2 id="study-title">Study</h2><p>A place to plan focused study sessions.</p></div>
             </section>
-            <section class="feature-placeholder" id="mood" aria-labelledby="mood-title" tabindex="-1">
+      <section class="feature-placeholder feature-page page-view" id="mood" hidden aria-labelledby="mood-title" tabindex="-1">
               <div class="feature-placeholder-icon mood-icon" aria-hidden="true">☻</div>
               <div><p class="eyebrow">Coming in a future milestone</p><h2 id="mood-title">Mood</h2><p>A private space for optional mood check-ins.</p></div>
             </section>
-          </section>
-
-          <section class="profile-section" id="profile" aria-labelledby="profile-title" tabindex="-1">
+      <section class="profile-section page-view" id="profile" hidden aria-labelledby="profile-title" tabindex="-1">
             <div class="profile-intro">
               <p class="eyebrow">Your preferences</p>
               <h2 id="profile-title">Profile &amp; goals</h2>
@@ -429,8 +410,6 @@
               <p class="form-status" id="goals-form-status" role="status" aria-live="polite">Your goals are saved only in this browser.</p>
             </form>
           </section>
-        </main>
-      </div>
-    </div>
-  </body>
-</html>
+    </main>
+  </div>
+</body>

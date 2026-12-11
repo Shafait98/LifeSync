@@ -1,42 +1,83 @@
-@media (max-width: 1100px) {
-  .app-shell {
-    grid-template-columns: 14rem minmax(0, 1fr);
-  }
-
+@media (max-width: 1150px) {
   .dashboard-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
+
+  .brand-tagline {
+    display: none;
+  }
+
+  .navigation-link {
+    gap: 0.3rem;
+    padding-inline: 0.55rem;
+    font-size: 0.74rem;
+  }
+
+  .app-header {
+    grid-template-columns: minmax(9rem, 1fr) auto minmax(9rem, 1fr);
+    gap: 0.7rem;
+  }
 }
 
-@media (max-width: 760px) {
-  .app-shell {
-    display: block;
+@media (max-width: 900px) {
+  .app-header {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 0.75rem;
+    min-height: 4.5rem;
+    padding-block: 0.65rem;
   }
 
-  .sidebar {
-    position: fixed;
-    z-index: 10;
-    inset: 0 auto 0 0;
-    display: none;
-    width: min(18rem, 85vw);
-    min-height: 100dvh;
-    box-shadow: 12px 0 36px var(--color-shadow);
-  }
-
-  .sidebar.is-open {
-    display: flex;
-  }
-
-  .main-area {
-    padding: 1.35rem clamp(1rem, 4vw, 1.75rem) 3rem;
-  }
-
-  .topbar {
-    margin-bottom: 1.5rem;
+  .header-brand-area {
+    grid-column: 1;
+    grid-row: 1;
   }
 
   .menu-toggle {
     display: inline-grid;
+  }
+
+  .primary-navigation {
+    position: absolute;
+    top: calc(100% + 0.35rem);
+    right: clamp(1rem, 4vw, 2rem);
+    left: clamp(1rem, 4vw, 2rem);
+    display: none;
+    justify-self: stretch;
+    max-width: none;
+    padding: 0.55rem;
+    border-radius: 1rem;
+    background: var(--color-surface);
+    box-shadow: 0 12px 32px var(--color-shadow);
+  }
+
+  .app-header.is-menu-open .primary-navigation {
+    display: block;
+  }
+
+  .primary-navigation ul {
+    display: grid;
+    gap: 0.2rem;
+  }
+
+  .navigation-link {
+    justify-content: flex-start;
+    min-height: 2.8rem;
+    padding-inline: 0.85rem;
+    border-radius: 0.7rem;
+    font-size: 0.88rem;
+  }
+
+  .nav-icon {
+    width: 1.35rem;
+  }
+
+  .topbar-end {
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  .main-content {
+    padding: 1.5rem clamp(1rem, 4vw, 2rem) 3rem;
   }
 
   .welcome-panel {
@@ -63,53 +104,52 @@
 }
 
 @media (max-width: 540px) {
-  .activity-history-heading {
-    align-items: flex-start;
-    flex-direction: column;
-  }
-
-  .activity-history-item {
-    grid-template-columns: minmax(0, 1fr) auto;
-    gap: 0.5rem;
-    padding: 0.6rem;
-  }
-
-  .main-area {
+  .app-header {
     padding-inline: 1rem;
   }
 
-  .topbar {
-    align-items: flex-start;
+  .header-brand-area {
+    gap: 0.55rem;
   }
 
-  .topbar-start,
+  .brand {
+    gap: 0.5rem;
+  }
+
+  .brand-mark {
+    width: 2.25rem;
+  }
+
+  .brand-name {
+    font-size: 1.05rem;
+  }
+
   .topbar-end {
-    gap: 0.65rem;
-  }
-
-  .topbar h1 {
-    font-size: 1.3rem;
-  }
-
-  .topbar .eyebrow {
-    font-size: 0.61rem;
-    letter-spacing: 0.09em;
+    gap: 0.45rem;
   }
 
   .current-date {
-    max-width: 6.8rem;
-    overflow: hidden;
-    font-size: 0.72rem;
-    text-overflow: ellipsis;
+    display: none;
   }
 
-  .topbar-divider {
-    display: none;
+  .profile-link {
+    width: 2.35rem;
+    min-height: 2.35rem;
+    padding: 0;
+    font-size: 0;
+  }
+
+  .profile-link span:first-child {
+    font-size: 1rem;
   }
 
   .icon-button {
     width: 2.35rem;
     height: 2.35rem;
+  }
+
+  .main-content {
+    padding-inline: 1rem;
   }
 
   .welcome-panel {
@@ -134,18 +174,9 @@
   .welcome-orb::before { inset: 0.45rem; }
   .welcome-orb::after { inset: 0.9rem; }
 
-  .dashboard-grid {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
-  .profile-fields-grid {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
-  .activity-layout {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
+  .dashboard-grid,
+  .profile-fields-grid,
+  .activity-layout,
   .hydration-layout {
     grid-template-columns: minmax(0, 1fr);
   }
@@ -160,6 +191,17 @@
 
   .hydration-card-heading {
     flex-direction: column;
+  }
+
+  .activity-history-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .activity-history-item {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 0.5rem;
+    padding: 0.6rem;
   }
 
   .hydration-history-item,
@@ -181,19 +223,12 @@
     grid-template-columns: minmax(0, 1fr);
   }
 
-  .activity-fields-grid .form-field-wide {
-    grid-column: auto;
-  }
-
-  .activity-form-footer {
-    align-items: stretch;
-    flex-direction: column;
-  }
-
+  .activity-fields-grid .form-field-wide,
   .form-field-wide {
     grid-column: auto;
   }
 
+  .activity-form-footer,
   .profile-form-footer {
     align-items: stretch;
     flex-direction: column;
@@ -220,14 +255,5 @@
 @media (max-width: 360px) {
   .welcome-art {
     display: none;
-  }
-
-  .current-date {
-    max-width: 4rem;
-  }
-
-  .topbar-start,
-  .topbar-end {
-    gap: 0.5rem;
   }
 }

@@ -36,6 +36,18 @@ LifeSync/
     └── hydration-history.js
 ```
 
+## Navigation & Page Views
+
+The app uses a single shared header and a set of separate page sections in `index.html`. The Dashboard contains only the welcome panel and overview cards. Activity, Hydration, Tasks, Study, Mood, and Profile & Goals each have their own page view. Tasks, Study, and Mood remain clearly marked placeholders until their feature work begins.
+
+`navigation.js` provides lightweight hash routing using `#dashboard`, `#activity`, `#hydration`, `#tasks`, `#study`, `#mood`, and `#profile`. It reveals one page view at a time, updates the active link and document title, sends unknown routes to Dashboard, and uses the browser's hash history for Back/Forward and refresh support. On smaller screens the same navigation becomes a button-controlled menu; Escape closes it and returns focus to the button.
+
+`app.js` initializes the shared theme, date, router, and feature forms once. Page views stay mounted in the document and are hidden when inactive, so changing routes does not reinitialize forms or alter Local Storage. Profile and wellness goals remain together on the Profile & Goals page. The top-right Profile link opens that page.
+
+The visual system uses Warm Sand CSS variables in `style.css`, reusable shared components in `components.css`, and responsive header, menu, and feature layouts in `responsive.css`. Feature accents distinguish the dashboard, activity, hydration, tasks, study, and mood while preserving a shared light/dark theme.
+
+**Navigation redesign status:** implemented with separate hash-routed page views. Activity and Hydration forms retain their existing modules and storage keys. Tasks, Study, and Mood remain placeholders. Hydration daily totals and dashboard progress remain planned for Stage 4.
+
 ## Activity & Walking Tracker
 
 Milestone 03 supports manual activity entries for steps, walking distance, or both. Entries are saved in browser Local Storage under a date-based history. The Activity section supports editing, deleting, clearing history, and comparing a selected day's measurement with a matching walking goal. The dashboard summarizes the current local day.
