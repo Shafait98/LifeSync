@@ -1,6 +1,7 @@
 import { formatDateKey } from "./date.js";
+import { convertHydrationAmount } from "./goal-units.js";
 
-const amountFormatter = new Intl.NumberFormat(undefined, { maximumFractionDigits: 0 });
+const amountFormatter = new Intl.NumberFormat(undefined, { maximumFractionDigits: 3 });
 const timeFormatter = new Intl.DateTimeFormat(undefined, { hour: "numeric", minute: "2-digit" });
 
 function createHistoryItem(record, selectedDate) {
@@ -11,7 +12,9 @@ function createHistoryItem(record, selectedDate) {
   const details = document.createElement("div");
   details.className = "hydration-history-details";
   const amount = document.createElement("strong");
-  amount.textContent = `${amountFormatter.format(record.amountMl)} mL`;
+  const displayAmount = convertHydrationAmount(record.amountMl, "ml", record.displayUnit);
+  const unitLabel = record.displayUnit === "l" ? "L" : "mL";
+  amount.textContent = `${amountFormatter.format(displayAmount)} ${unitLabel}`;
   const meta = document.createElement("span");
   const localTime = timeFormatter.format(new Date(record.createdAt));
   meta.textContent = `${formatDateKey(record.date)} · Logged at ${localTime}`;

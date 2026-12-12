@@ -162,7 +162,6 @@ export function initializeHydrationDashboard() {
   if (!page || !dateInput || page.dataset.progressInitialized === "true") return;
   page.dataset.progressInitialized = "true";
 
-  dateInput.addEventListener("change", () => refreshHydrationViews(dateInput.value));
   window.addEventListener("hashchange", () => refreshHydrationViews(dateInput.value));
   window.addEventListener("focus", () => refreshHydrationViews(dateInput.value));
   document.addEventListener("visibilitychange", () => {
