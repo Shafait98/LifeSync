@@ -3,6 +3,10 @@
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
+  .task-overview-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
   .brand-tagline {
     display: none;
   }
@@ -101,6 +105,31 @@
     flex-basis: auto;
     width: min(100%, 22rem);
   }
+
+  .task-section-heading {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+
+  .task-date-control {
+    grid-column: 1;
+    grid-row: 2;
+    width: min(100%, 22rem);
+  }
+
+  .task-add-toggle {
+    grid-column: 2;
+    grid-row: 2;
+    align-self: end;
+  }
+
+  .task-list-heading {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .task-list-controls {
+    justify-content: flex-start;
+  }
 }
 
 @media (max-width: 540px) {
@@ -179,6 +208,68 @@
   .activity-layout,
   .hydration-layout {
     grid-template-columns: minmax(0, 1fr);
+  }
+
+  .task-section-heading {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .task-date-control,
+  .task-add-toggle {
+    grid-column: 1;
+    grid-row: auto;
+    width: 100%;
+  }
+
+  .task-add-toggle {
+    justify-self: stretch;
+  }
+
+  .task-form-fields,
+  .task-list {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .task-form-field-wide {
+    grid-column: auto;
+  }
+
+  .task-overview-heading,
+  .task-form-footer {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .task-list-controls {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    width: 100%;
+  }
+
+  .task-search-field {
+    min-width: 0;
+  }
+
+  .task-filter-group {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .task-filter-button {
+    padding-inline: 0.35rem;
+  }
+
+  .task-form-actions {
+    width: 100%;
+  }
+
+  .task-form-actions .button {
+    flex: 1 1 0;
+  }
+
+  .task-item-actions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .hydration-summary-card {
