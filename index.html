@@ -308,7 +308,7 @@
 
         <section class="task-form-panel" id="task-form-panel" aria-labelledby="task-form-title" hidden>
           <div class="task-panel-heading">
-            <div><p class="eyebrow">New item</p><h3 id="task-form-title">Add a task</h3></div>
+            <div><p class="eyebrow">Task details</p><h3 id="task-form-title">Add a task</h3></div>
             <button class="icon-button task-close-button" id="task-form-close" type="button" aria-label="Close task form">×</button>
           </div>
           <form id="task-form" novalidate>
@@ -334,16 +334,17 @@
               </div>
               <div class="form-field">
                 <label for="task-priority">Priority</label>
-                <select id="task-priority" name="priority" aria-describedby="task-priority-help">
+                <select id="task-priority" name="priority" aria-describedby="task-priority-help task-priority-error">
                   <option value="low">Low</option>
                   <option value="medium" selected>Medium</option>
                   <option value="high">High</option>
                 </select>
                 <p class="field-help" id="task-priority-help">Choose what needs attention first.</p>
+                <p class="field-error" id="task-priority-error" hidden></p>
               </div>
               <div class="form-field">
                 <label for="task-category">Category</label>
-                <select id="task-category" name="category" aria-describedby="task-category-help">
+                <select id="task-category" name="category" aria-describedby="task-category-help task-category-error">
                   <option value="personal" selected>Personal</option>
                   <option value="work">Work</option>
                   <option value="study">Study</option>
@@ -351,13 +352,14 @@
                   <option value="other">Other</option>
                 </select>
                 <p class="field-help" id="task-category-help">Group tasks by area of life.</p>
+                <p class="field-error" id="task-category-error" hidden></p>
               </div>
             </fieldset>
             <div class="task-form-footer">
-              <p class="form-status" id="task-form-stage-note" role="status">Saving and validation will be enabled in Stage 3. This form is a preview.</p>
+              <p class="form-status" id="task-form-status" role="status" aria-live="polite">Tasks are saved only in this browser.</p>
               <div class="task-form-actions">
-                <button class="button button-secondary" id="task-form-cancel" type="button">Close</button>
-                <button class="button button-primary" id="task-form-save" type="button" disabled aria-describedby="task-form-stage-note">Save task</button>
+                <button class="button button-secondary" id="task-form-cancel" type="button">Cancel</button>
+                <button class="button button-primary" id="task-form-save" type="submit">Save task</button>
               </div>
             </div>
           </form>
@@ -369,51 +371,22 @@
             <div class="task-list-controls" aria-describedby="task-controls-note">
               <div class="task-search-field form-field">
                 <label for="task-search">Search task titles</label>
-                <input id="task-search" name="search" type="search" placeholder="Search tasks" aria-describedby="task-controls-note" disabled>
+                <input id="task-search" name="search" type="search" placeholder="Search task titles" aria-describedby="task-controls-note">
               </div>
-              <fieldset class="task-filter-group" aria-describedby="task-controls-note" disabled>
+              <fieldset class="task-filter-group" aria-describedby="task-controls-note">
                 <legend>Filter tasks</legend>
-                <button class="task-filter-button is-selected" type="button" aria-pressed="true">All</button>
-                <button class="task-filter-button" type="button" aria-pressed="false">Pending</button>
-                <button class="task-filter-button" type="button" aria-pressed="false">Completed</button>
+                <button class="task-filter-button is-selected" type="button" data-task-filter="all" aria-pressed="true">All</button>
+                <button class="task-filter-button" type="button" data-task-filter="pending" aria-pressed="false">Pending</button>
+                <button class="task-filter-button" type="button" data-task-filter="completed" aria-pressed="false">Completed</button>
               </fieldset>
             </div>
           </div>
-          <p class="task-stage-note" id="task-controls-note">Search and filters are visual previews. They will work in a later stage.</p>
-          <p class="task-sample-note" id="task-sample-note">Sample tasks are temporary layout examples, not saved tasks. The date selector does not filter them yet. Creating, editing, deleting, and completing tasks are not available yet.</p>
-          <div class="task-list" id="task-list" aria-describedby="task-sample-note">
-            <article class="task-item">
-              <div class="task-item-main">
-                <label class="task-completion-control"><input type="checkbox" checked disabled aria-label="Sample task completed: Review project notes"><span class="visually-hidden">Completed</span></label>
-                <div class="task-item-copy"><h4>Review project notes</h4><p>Collect the key decisions from this week's planning.</p></div>
-              </div>
-              <div class="task-item-meta"><time class="task-example-due" data-task-example-due="today">Example due date</time><span class="task-priority priority-high">High priority</span><span class="task-category">Work</span><span class="task-state is-complete">Completed</span></div>
-              <div class="task-item-actions"><button class="button button-secondary" type="button" disabled aria-label="Edit sample task: Review project notes">Edit</button><button class="button button-secondary" type="button" disabled aria-label="Delete sample task: Review project notes">Delete</button></div>
-            </article>
-            <article class="task-item">
-              <div class="task-item-main">
-                <label class="task-completion-control"><input type="checkbox" disabled aria-label="Sample task pending: Read biology chapter"><span class="visually-hidden">Pending</span></label>
-                <div class="task-item-copy"><h4>Read biology chapter</h4><p>Review the chapter and write down questions.</p></div>
-              </div>
-              <div class="task-item-meta"><time class="task-example-due" data-task-example-due="tomorrow">Example due date</time><span class="task-priority priority-medium">Medium priority</span><span class="task-category">Study</span><span class="task-state">Pending</span></div>
-              <div class="task-item-actions"><button class="button button-secondary" type="button" disabled aria-label="Edit sample task: Read biology chapter">Edit</button><button class="button button-secondary" type="button" disabled aria-label="Delete sample task: Read biology chapter">Delete</button></div>
-            </article>
-            <article class="task-item">
-              <div class="task-item-main">
-                <label class="task-completion-control"><input type="checkbox" disabled aria-label="Sample task pending: Plan meals for the week"><span class="visually-hidden">Pending</span></label>
-                <div class="task-item-copy"><h4>Plan meals for the week</h4><p>Make a short grocery list before shopping.</p></div>
-              </div>
-              <div class="task-item-meta"><time class="task-example-due" data-task-example-due="tomorrow">Example due date</time><span class="task-priority priority-low">Low priority</span><span class="task-category">Personal</span><span class="task-state">Pending</span></div>
-              <div class="task-item-actions"><button class="button button-secondary" type="button" disabled aria-label="Edit sample task: Plan meals for the week">Edit</button><button class="button button-secondary" type="button" disabled aria-label="Delete sample task: Plan meals for the week">Delete</button></div>
-            </article>
-            <article class="task-item">
-              <div class="task-item-main">
-                <label class="task-completion-control"><input type="checkbox" checked disabled aria-label="Sample task completed: Schedule a walk"><span class="visually-hidden">Completed</span></label>
-                <div class="task-item-copy"><h4>Schedule a walk</h4><p>Choose a time that fits around the workday.</p></div>
-              </div>
-              <div class="task-item-meta"><time class="task-example-due" data-task-example-due="today">Example due date</time><span class="task-priority priority-medium">Medium priority</span><span class="task-category">Health</span><span class="task-state is-complete">Completed</span></div>
-              <div class="task-item-actions"><button class="button button-secondary" type="button" disabled aria-label="Edit sample task: Schedule a walk">Edit</button><button class="button button-secondary" type="button" disabled aria-label="Delete sample task: Schedule a walk">Delete</button></div>
-            </article>
+          <p class="task-stage-note" id="task-controls-note">Search matches task titles. Filters apply to tasks due on the selected date.</p>
+          <p class="task-empty-state" id="task-list-empty" hidden></p>
+          <ul class="task-list" id="task-list" aria-describedby="task-controls-note"></ul>
+          <div class="task-list-footer">
+            <p class="form-status" id="task-page-status" role="status" aria-live="polite"></p>
+            <button class="button button-secondary" id="task-recovery-button" type="button" hidden>Clear corrupted task data</button>
           </div>
         </section>
       </section>
