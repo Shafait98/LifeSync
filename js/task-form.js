@@ -9,6 +9,8 @@ import {
 import { formatDateKey, getLocalDateKey, isValidDateKey } from "./date.js";
 import { validateTaskInput } from "./task-validation.js";
 import { renderTaskList } from "./task-list.js";
+import { calculateTaskProgress } from "./task-progress.js";
+import { refreshTaskDashboard } from "./task-dashboard.js";
 
 export function initializeTaskForm() {
   const page = document.getElementById("tasks");
@@ -34,6 +36,15 @@ export function initializeTaskForm() {
   const pageStatus = document.getElementById("task-page-status");
   const formStatus = document.getElementById("task-form-status");
   const recoveryButton = document.getElementById("task-recovery-button");
+  const overviewMessage = document.getElementById("task-overview-message");
+  const overviewProgress = document.getElementById("task-overview-progress");
+  const overviewProgressFill = document.getElementById("task-overview-progress-fill");
+  const overviewCountIds = {
+    total: "task-overview-total",
+    completed: "task-overview-completed",
+    pending: "task-overview-pending",
+    percentage: "task-overview-percentage",
+  };
 
   if (
     !page || !form || !panel || !addButton || !titleInput || !descriptionInput || !dueDateInput ||
@@ -131,11 +142,54 @@ export function initializeTaskForm() {
     if (recoveryButton) recoveryButton.hidden = !storageIsInvalid;
   }
 
+  function renderOverview() {
+    const selectedDate = selectedDateInput.value;
+    const dateLabel = isValidDateKey(selectedDate) ? formatDateKey(selectedDate) : "the selected date";
+    const progress = calculateTaskProgress(records, selectedDate);
+    const isUnavailable = storageIsInvalid || progress.status === "invalid-date" || progress.status === "invalid-records";
+
+    for (const [key, id] of Object.entries(overviewCountIds)) {
+      const value = key === "percentage" ? progress.percentage === null ? "—" : `${Math.round(progress.percentage)}%` : progress[key];
+      const element = document.getElementById(id);
+      if (element) element.textContent = isUnavailable ? "—" : value;
+    }
+
+    const canShowProgress = !isUnavailable && progress.status === "ready";
+    if (overviewProgress) {
+      overviewProgress.hidden = !canShowProgress;
+      overviewProgress.setAttribute("aria-valuemin", "0");
+      overviewProgress.setAttribute("aria-valuemax", "100");
+      overviewProgress.setAttribute("aria-valuenow", canShowProgress ? String(progress.progressValue) : "0");
+      if (canShowProgress) {
+        overviewProgress.setAttribute("aria-valuetext", `${Math.round(progress.percentage)}% complete; ${progress.completed} of ${progress.total} tasks for ${dateLabel}.`);
+      } else {
+        overviewProgress.removeAttribute("aria-valuetext");
+      }
+    }
+    if (overviewProgressFill) overviewProgressFill.style.width = `${canShowProgress ? progress.progressValue : 0}%`;
+
+    if (isUnavailable) {
+      if (overviewMessage) overviewMessage.textContent = storageIsInvalid
+        ? "Task progress is unavailable because saved task data could not be read."
+        : "Choose a valid date to view task progress.";
+    } else if (progress.status === "empty") {
+      if (overviewMessage) overviewMessage.textContent = `No tasks due on ${dateLabel}.`;
+    } else if (overviewMessage) {
+      overviewMessage.textContent = `${progress.completed} of ${progress.total} tasks completed for ${dateLabel}.`;
+    }
+  }
+
+  function renderTaskViews() {
+    renderList();
+    renderOverview();
+    refreshTaskDashboard();
+  }
+
   function refreshRecords(message = "") {
     const loaded = loadTasks();
     records = loaded.records;
     storageIsInvalid = loaded.status === "invalid";
-    renderList();
+    renderTaskViews();
     validateForm(false);
 
     if (storageIsInvalid) {
@@ -236,7 +290,15 @@ export function initializeTaskForm() {
 
   selectedDateInput.addEventListener("change", () => {
     updateDisplayedDate();
-    renderList();
+    refreshRecords();
+  });
+
+  window.addEventListener("hashchange", () => {
+    if (window.location.hash === "#tasks") refreshRecords();
+  });
+  window.addEventListener("focus", () => refreshRecords());
+  document.addEventListener("visibilitychange", () => {
+    if (!document.hidden) refreshRecords();
   });
 
   dueDateInput.addEventListener("input", () => {
@@ -278,7 +340,7 @@ export function initializeTaskForm() {
     const savedTask = result.task;
     resetForm();
     setFormOpen(false, true);
-    renderList();
+    renderTaskViews();
     setStatus(pageStatus, `${wasEditing ? "Task updated" : "Task added"}: ${savedTask.title} (${formatDateKey(savedTask.dueDate)}).`, "success");
   });
 
@@ -311,7 +373,7 @@ export function initializeTaskForm() {
     }
 
     records = result.records;
-    renderList();
+    renderTaskViews();
     const updatedCheckbox = [...taskList.querySelectorAll('input[data-task-action="toggle"]')]
       .find((input) => input.dataset.taskId === result.task.id);
     updatedCheckbox?.focus();
@@ -342,7 +404,7 @@ export function initializeTaskForm() {
         resetForm();
         setFormOpen(false);
       }
-      renderList();
+      renderTaskViews();
       addButton.focus();
       setStatus(pageStatus, `Deleted task: ${task.title}.`, "success");
     }
@@ -360,7 +422,7 @@ export function initializeTaskForm() {
     storageIsInvalid = false;
     recoveryButton.hidden = true;
     resetForm();
-    renderList();
+    renderTaskViews();
     setStatus(pageStatus, "Damaged task data was cleared. Other LifeSync data was left unchanged.", "success");
   });
 }

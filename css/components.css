@@ -453,6 +453,36 @@
   font-size: 0.68rem;
 }
 
+.task-dashboard-summary,
+.task-dashboard-progress-text {
+  color: var(--color-muted);
+  font-size: 0.78rem;
+}
+
+.task-dashboard-progress {
+  height: 0.45rem;
+  margin-top: 0.6rem;
+  overflow: hidden;
+  border-radius: 999px;
+  background: var(--color-border);
+}
+
+.task-dashboard-progress[hidden] {
+  display: none;
+}
+
+.task-dashboard-progress span {
+  display: block;
+  width: 0;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--color-tasks);
+}
+
+.task-dashboard-progress-text {
+  margin-top: 0.3rem;
+}
+
 .hydration-section {
   min-width: 0;
   padding: clamp(1.25rem, 3vw, 2rem);
@@ -1394,6 +1424,26 @@
   color: var(--color-tasks);
   font-size: 1.4rem;
   line-height: 1;
+}
+
+.task-overview-progress {
+  height: 0.65rem;
+  overflow: hidden;
+  border-radius: 999px;
+  background: var(--color-border);
+}
+
+.task-overview-progress[hidden] {
+  display: none;
+}
+
+.task-overview-progress span {
+  display: block;
+  width: 0;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--color-tasks);
+  transition: width 180ms ease;
 }
 
 .task-form-panel {

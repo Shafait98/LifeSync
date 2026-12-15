@@ -7,6 +7,7 @@ import { initializeActivityForm } from "./activity-form.js";
 import { initializeHydrationForm } from "./hydration-form.js";
 import { initializeHydrationDashboard } from "./hydration-dashboard.js";
 import { initializeTaskForm } from "./task-form.js";
+import { initializeTaskDashboard } from "./task-dashboard.js";
 
 function initializeApp() {
   initializeTheme();
@@ -17,6 +18,7 @@ function initializeApp() {
   initializeActivityForm();
   initializeHydrationForm();
   initializeHydrationDashboard();
+  initializeTaskDashboard();
   initializeTaskForm();
 }
 

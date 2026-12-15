@@ -86,7 +86,11 @@
               <article class="dashboard-card overview-card">
                 <div class="card-icon tasks-icon" aria-hidden="true">✓</div>
                 <div class="card-heading"><h3>Tasks</h3></div>
-                <p class="card-description">Plan your priorities and daily tasks.</p>
+                <p class="task-dashboard-summary card-description" id="task-dashboard-summary" role="status" aria-live="polite">Loading today's tasks...</p>
+                <div class="task-dashboard-progress" id="task-dashboard-progress" role="progressbar" aria-label="Today's task completion" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" hidden>
+                  <span id="task-dashboard-progress-fill"></span>
+                </div>
+                <p class="task-dashboard-progress-text" id="task-dashboard-progress-text">Today's completion will appear here.</p>
                 <a class="card-link" href="#tasks">Explore tasks <span aria-hidden="true">→</span></a>
               </article>
               <article class="dashboard-card overview-card">
@@ -296,13 +300,16 @@
         <section class="task-overview-section" aria-labelledby="task-overview-title">
           <div class="section-heading task-overview-heading">
             <div><p class="eyebrow">A quick snapshot</p><h3 id="task-overview-title">Task overview</h3></div>
-            <p class="task-stage-note">Task counts will be available in a later stage.</p>
+            <p class="task-stage-note" id="task-overview-message" role="status" aria-live="polite">Task progress for the selected date.</p>
           </div>
           <div class="task-overview-grid">
-            <article class="task-stat-card"><p>Total tasks</p><strong aria-label="Not calculated yet">—</strong></article>
-            <article class="task-stat-card"><p>Completed</p><strong aria-label="Not calculated yet">—</strong></article>
-            <article class="task-stat-card"><p>Pending</p><strong aria-label="Not calculated yet">—</strong></article>
-            <article class="task-stat-card"><p>Completion</p><strong aria-label="Not calculated yet">—</strong></article>
+            <article class="task-stat-card"><p>Total tasks</p><strong id="task-overview-total">0</strong></article>
+            <article class="task-stat-card"><p>Completed</p><strong id="task-overview-completed">0</strong></article>
+            <article class="task-stat-card"><p>Pending</p><strong id="task-overview-pending">0</strong></article>
+            <article class="task-stat-card"><p>Completion</p><strong id="task-overview-percentage">—</strong></article>
+          </div>
+          <div class="task-overview-progress" id="task-overview-progress" role="progressbar" aria-label="Task completion for selected date" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" hidden>
+            <span id="task-overview-progress-fill"></span>
           </div>
         </section>
 

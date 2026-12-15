@@ -36,7 +36,12 @@ LifeSync/
     ├── hydration-history.js
     ├── hydration-progress.js
     ├── hydration-dashboard.js
-    ├── task-validation.js\n    ├── task-data.js\n    ├── task-list.js\n    └── task-form.js
+    ├── task-validation.js
+    ├── task-data.js
+    ├── task-list.js
+    ├── task-form.js
+    ├── task-progress.js
+    └── task-dashboard.js
 ```
 
 ## Navigation & Page Views
@@ -49,7 +54,7 @@ The app uses a single shared header and a set of separate page sections in `inde
 
 The visual system uses Warm Sand CSS variables in `style.css`, reusable shared components in `components.css`, and responsive header, menu, and feature layouts in `responsive.css`. Feature accents distinguish the dashboard, activity, hydration, tasks, study, and mood while preserving a shared light/dark theme.
 
-**Navigation redesign status:** implemented with separate hash-routed page views. Activity and Hydration forms retain their existing modules and storage keys. Tasks, Study, and Mood remain placeholders. Hydration daily totals and dashboard progress are implemented for Stage 4.
+**Navigation redesign status:** implemented with separate hash-routed page views. Activity and Hydration forms retain their existing modules and storage keys. Study and Mood remain placeholders. Hydration daily totals and dashboard progress are implemented.
 
 ## Activity & Walking Tracker
 
@@ -140,17 +145,17 @@ Do not add weekly/monthly analytics, AI calls, external services, or native hydr
 
 ## Milestone 05 Proposal — Task Management
 
-**Status: Stage 1, Stage 2, and Stage 3 completed; Stage 4 and Stage 5 remain not started.** Task CRUD and browser Local Storage persistence are implemented. Daily progress and Dashboard task summaries are deferred to Stage 4. The existing `#tasks` route and Dashboard Tasks card are reused without changing navigation or unrelated pages.
+**Status: Stages 1–3 completed; Stage 4 implementation is in place but full-project verification is blocked by an unrelated in-progress edit in `activity-history.js`. Stage 5 has not started.** Task CRUD, browser Local Storage persistence, selected-date progress, and today's Dashboard summary are implemented. The existing `#tasks` route and Dashboard Tasks card are reused without changing navigation or unrelated pages.
 
 ### Existing architecture findings
 
 - `navigation.js` already routes `#tasks` to the `#tasks` page view, supports direct links and browser history, and controls the responsive navigation. `index.html` now contains the Stage 2 Tasks interface in that page view.
-- The Dashboard already has a compact Tasks card linking to `#tasks`. It does not currently contain task counts or progress.
+- The Dashboard's Tasks card shows today's total, completed, and pending tasks, completion percentage, a progress indicator, and a link to `#tasks`.
 - `app.js` is the application composition point for feature initializers. Activity and Hydration keep data, validation, form, rendering, progress, and dashboard responsibilities in separate modules.
 - `storage.js` exposes generic JSON read/write/remove and key-existence helpers. Feature data modules keep their own versioned key, normalize stored records, distinguish a missing key from invalid stored content, block writes when stored content is invalid, and only clear their own key.
 - The existing profile and goals forms use labels, inline errors, live status messages, accessible controls, and separate data modules. Activity and Hydration use `date.js` for local date keys and use DOM text APIs when rendering user content.
 - `style.css` defines the Warm Sand theme variables, including a sage-like task accent. `components.css` contains shared cards, buttons, forms, and task icon styling. `responsive.css` already switches the Dashboard grid and navigation for smaller screens, and collapses feature layouts on narrow screens.
-- Task functionality is separated into `task-validation.js`, `task-data.js`, `task-list.js`, and `task-form.js`. Stage 4 progress and Dashboard task modules remain future work.
+- Task functionality is separated into validation, data, list rendering, form coordination, pure progress calculation, and Dashboard rendering modules.
 
 ### Proposed task record and storage
 
@@ -203,7 +208,7 @@ Keep tasks as independent records in a single collection so multiple tasks can s
 
 The Task Management page replaces only the existing `#tasks` placeholder. It reuses shared Warm Sand cards, form controls, buttons, focus styles, theme variables, and responsive breakpoints. The current centered horizontal navigation and Tasks route are unchanged.
 
-The page uses a selected local date, task form, title search, and All/Pending/Completed filters. Tasks are rendered from saved records for the selected date. The Add Task button opens the form; Close, Cancel, and Escape close it and restore focus. Editing keeps the same record ID and creation timestamp. Successful create, edit, delete, and completion actions update the list and announce a concise status. The four overview values remain placeholders until Stage 4; no task progress is calculated yet.
+The page uses a selected local date, task form, title search, and All/Pending/Completed filters. Tasks are rendered from saved records for the selected date. The Add Task button opens the form; Close, Cancel, and Escape close it and restore focus. Editing keeps the same record ID and creation timestamp. Successful create, edit, delete, and completion actions update the list and announce a concise status. The four overview values and progress bar show the selected date; search and status filters do not affect these totals.
 
 Date selection scopes records first, followed by status and case-insensitive title filters. These filters remain in-memory view state. New tasks default to the selected local date, `medium` priority, `personal` category, and `completed: false`. Task content is rendered with `textContent`, not interpolated HTML.
 
@@ -211,9 +216,9 @@ Use a labeled completion checkbox or button for each task, with an accessible na
 
 ### Daily progress and Dashboard
 
-Use one pure progress function for both the selected Task page date and today's Dashboard card. For a date, derive `total`, `completed`, and `pending` from records whose `dueDate` exactly matches that local date. Compute completion as `completed / total * 100` only when `total > 0`; when there are no tasks, show an explicit “No tasks due” state and avoid implying that an empty day is complete. Since each task is counted once, the percentage naturally stays between 0 and 100.
+`task-progress.js` exports a DOM-free `calculateTaskProgress(records, selectedDate)` function. It validates task record shapes, ignores invalid or duplicate IDs, and counts only records whose `dueDate` exactly matches the supplied local date. It returns total, completed, pending, percentage, and a visual bar value without changing records. When there are no tasks, it returns an `empty` result with zero counts and a `null` percentage, avoiding division by zero and implying no completion for an empty day.
 
-Extend the existing Dashboard Tasks card with compact text for today's total, completed, pending, and completion percentage plus a labeled progress indicator and a link to `#tasks`. Do not render the full task list on the Dashboard. Dashboard counts always use today's local date, independent of the selected date in the Task page. Refresh both views after task creation, editing, completion changes, deletion, and recovery; changing the selected date refreshes only the Task page summary.
+The Tasks page overview uses the same calculation for its selected date; its counters and progress indicator are independent of list search and status filters. `task-dashboard.js` loads validated task data and always calls the progress function with `getLocalDateKey()`, so browsing historical dates does not affect the Dashboard. It refreshes after task mutations, on route changes, window focus, and document visibility restoration. The form module refreshes both summaries after create, edit, completion, delete, recovery, and date changes; search and filter interactions update only the visible list.
 
 ### Proposed module responsibilities
 
@@ -221,18 +226,18 @@ Follow the existing feature prefixes and keep a small but clear set of modules:
 
 - `task-validation.js`: validate form input and normalize title, optional description, due date, priority, and category; validate the stored record shape.
 - `task-data.js`: own `lifesync:tasks:v1`; load and normalize records, reject invalid collections without overwriting them, generate IDs, and expose create/update/toggle/delete and explicit corrupted-data recovery operations using `storage.js`.
-- `task-progress.js`: DOM-free date-scoped totals and completion calculations shared by the Task page and Dashboard.
+- `task-progress.js`: validate and calculate DOM-free, exact-local-date totals and completion for the Task page and Dashboard.
 - `task-list.js`: render the selected date's filtered task list, empty and recovery states, and safe accessible action controls. Apply All/Pending/Completed and title search as view filters, not mutations to stored data.
 - `task-form.js`: initialize the task page once, manage selected date, form/edit state, status filter, search, event listeners, validation feedback, and calls to data/list/progress/dashboard functions.
-- `task-dashboard.js`: read task data and render today's compact Dashboard counts and progress only.
+- `task-dashboard.js`: read validated task data and render today's compact Dashboard counts, empty/error state, percentage, and accessible progress bar; refresh on route and visibility lifecycle events.
 
-`app.js` will initialize `task-form.js` and `task-dashboard.js`. `task-form.js` may call the exported refresh function from `task-dashboard.js`, while `task-dashboard.js` imports only `task-data.js` and `task-progress.js`; keep this import direction to avoid circular dependencies. Reuse `date.js`, `storage.js`, and the existing CSS tokens instead of adding date, storage, or theme helpers.
+`app.js` initializes `task-dashboard.js` and `task-form.js` once. The form imports the Dashboard refresh function to synchronize after mutations; the Dashboard imports only `task-data.js` and `task-progress.js`, avoiding circular dependencies. Reuse `date.js`, `storage.js`, and the existing CSS tokens instead of adding date, storage, or theme helpers.
 
 ### Stage 3 implementation status
 
-Stage 3 modifies the existing Tasks page, task component styles, and app initializer. It adds the task validation, storage, list rendering, and form modules. The Stage 2 `task-interface.js` logic is folded into `task-form.js`, leaving one initializer. Stage 4 and Stage 5 remain:
+Stage 3 modified the Tasks page, task component styles, and app initializer, and added the task validation, storage, list rendering, and form modules. Stage 4 added the pure progress and Dashboard modules plus summary markup and styles. The Stage 2 `task-interface.js` behavior was folded into `task-form.js`, leaving one initializer. Stage 5 final verification remains.
 
-- Create `js/task-progress.js` and `js/task-dashboard.js` for Stage 4; perform final verification in Stage 5.
+- Perform final CRUD, recovery, accessibility, theme, responsive, navigation, and regression verification in Stage 5.
 - Leave the existing navigation, theme, profile, goals, activity, and hydration modules and storage formats unchanged unless a verified integration issue requires a narrowly scoped adjustment.
 
 ### Proposed stages and open decisions
@@ -240,7 +245,7 @@ Stage 3 modifies the existing Tasks page, task component styles, and app initial
 1. **Stage 1 — Architecture proposal (completed):** document the approved direction.
 2. **Stage 2 — Task page interface (completed):** semantic responsive form, selected date, search, filters, and task list surface.
 3. **Stage 3 — Task records and Local Storage (completed):** validation, create/edit/delete/completion, persistence, filtering, and explicit corrupted-data recovery.
-4. **Stage 4 — Daily progress and Dashboard integration (not started):** selected-date progress and today's compact Dashboard summary.
+4. **Stage 4 — Daily progress and Dashboard integration (implemented; verification pending):** selected-date progress and today's compact Dashboard summary. Task-specific checks pass; full-project syntax and diff checks are blocked by the current `activity-history.js` edit.
 5. **Stage 5 — Final verification (not started):** CRUD, filters, dates, recovery, unrelated-key preservation, accessibility, themes, responsive widths, navigation, and regressions.
 
 The proposed title/description limits and default `medium`/`personal` values are implementation defaults for review. The due date is treated as required because the feature request asks users to assign a due date; if tasks without due dates are desired, that should be decided before Stage 2. Search applies only to the selected date and chosen status filter. Recurring tasks, subtasks, reminders, notifications, drag-and-drop, synchronization, and AI remain outside Milestone 05.
