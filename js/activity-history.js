@@ -68,7 +68,8 @@ function createHistoryItem(record, selectedDate) {
   actions.className = "activity-history-actions";
   actions.append(deleteButton);
   item.append(editButton, actions);
-  return item; 
+  return item;
+}
 
 export function renderActivityHistory(records, selectedDate, emptyMessage = "Saved daily activity will appear here.") {
   const list = document.getElementById("activity-history-list");
