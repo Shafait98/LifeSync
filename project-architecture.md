@@ -143,9 +143,9 @@ Hydration Tracker implementation status:
 
 Do not add weekly/monthly analytics, AI calls, external services, or native hydration integrations in this milestone. The existing `README.md` describes LifeSync as under development and does not need a milestone-status change for this Stage 5 review.
 
-## Milestone 05 Proposal — Task Management
+## Milestone 05 — Task Management
 
-**Status: Stages 1–3 completed; Stage 4 implementation is in place but full-project verification is blocked by an unrelated in-progress edit in `activity-history.js`. Stage 5 has not started.** Task CRUD, browser Local Storage persistence, selected-date progress, and today's Dashboard summary are implemented. The existing `#tasks` route and Dashboard Tasks card are reused without changing navigation or unrelated pages.
+**Status: Stages 1–5 complete.** Task CRUD, browser Local Storage persistence, selected-date progress, today's Dashboard summary, and final verification are complete. The earlier `activity-history.js` syntax blocker was corrected in a prior change; this milestone's verification did not require modifying that file. The existing `#tasks` route and Dashboard Tasks card are reused without changing navigation or unrelated pages.
 
 ### Existing architecture findings
 
@@ -233,11 +233,11 @@ Follow the existing feature prefixes and keep a small but clear set of modules:
 
 `app.js` initializes `task-dashboard.js` and `task-form.js` once. The form imports the Dashboard refresh function to synchronize after mutations; the Dashboard imports only `task-data.js` and `task-progress.js`, avoiding circular dependencies. Reuse `date.js`, `storage.js`, and the existing CSS tokens instead of adding date, storage, or theme helpers.
 
-### Stage 3 implementation status
+### Implementation and final verification status
 
-Stage 3 modified the Tasks page, task component styles, and app initializer, and added the task validation, storage, list rendering, and form modules. Stage 4 added the pure progress and Dashboard modules plus summary markup and styles. The Stage 2 `task-interface.js` behavior was folded into `task-form.js`, leaving one initializer. Stage 5 final verification remains.
+Stage 3 modified the Tasks page, task component styles, and app initializer, and added the task validation, storage, list rendering, and form modules. Stage 4 added the pure progress and Dashboard modules plus summary markup and styles. The Stage 2 `task-interface.js` behavior was folded into `task-form.js`, leaving one initializer. Stage 5 verified data handling, interaction, accessibility basics, theme persistence, navigation, responsive layouts, and regressions in Microsoft Edge 159 using an isolated browser profile and a local HTTP server.
 
-- Perform final CRUD, recovery, accessibility, theme, responsive, navigation, and regression verification in Stage 5.
+- Stage 5 also fixed a reproduced narrow-screen overflow caused by task content expanding the task-list grid, and made low, medium, and high priority chips visually distinct. No task data structure, storage key, or unrelated feature logic changed.
 - Leave the existing navigation, theme, profile, goals, activity, and hydration modules and storage formats unchanged unless a verified integration issue requires a narrowly scoped adjustment.
 
 ### Proposed stages and open decisions
@@ -245,7 +245,7 @@ Stage 3 modified the Tasks page, task component styles, and app initializer, and
 1. **Stage 1 — Architecture proposal (completed):** document the approved direction.
 2. **Stage 2 — Task page interface (completed):** semantic responsive form, selected date, search, filters, and task list surface.
 3. **Stage 3 — Task records and Local Storage (completed):** validation, create/edit/delete/completion, persistence, filtering, and explicit corrupted-data recovery.
-4. **Stage 4 — Daily progress and Dashboard integration (implemented; verification pending):** selected-date progress and today's compact Dashboard summary. Task-specific checks pass; full-project syntax and diff checks are blocked by the current `activity-history.js` edit.
-5. **Stage 5 — Final verification (not started):** CRUD, filters, dates, recovery, unrelated-key preservation, accessibility, themes, responsive widths, navigation, and regressions.
+4. **Stage 4 — Daily progress and Dashboard integration (complete):** selected-date progress and today's compact Dashboard summary.
+5. **Stage 5 — Final verification (complete):** CRUD, filters, date isolation, recovery, unrelated-key preservation, keyboard interaction, theme persistence, seven viewport widths, navigation, and feature-route regression checks passed. JavaScript syntax and `git diff --check` passed. The real-browser suite reported no console exceptions or failed network requests.
 
-The proposed title/description limits and default `medium`/`personal` values are implementation defaults for review. The due date is treated as required because the feature request asks users to assign a due date; if tasks without due dates are desired, that should be decided before Stage 2. Search applies only to the selected date and chosen status filter. Recurring tasks, subtasks, reminders, notifications, drag-and-drop, synchronization, and AI remain outside Milestone 05.
+The implemented title/description limits and default `medium`/`personal` values follow the approved design. Due dates are required. Search applies only to the selected date and chosen status filter. Recurring tasks, subtasks, reminders, notifications, drag-and-drop, synchronization, and AI remain outside Milestone 05. Hydration's separate Stage 5 browser verification remains outstanding and is not part of Milestone 05 completion.
