@@ -130,6 +130,24 @@
   .task-list-controls {
     justify-content: flex-start;
   }
+
+  .study-page-heading {
+    grid-template-columns: minmax(0, 1fr);
+    align-items: start;
+  }
+
+  .study-add-toggle {
+    justify-self: start;
+  }
+
+  .study-content-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .study-date-panel {
+    align-items: stretch;
+    flex-direction: column;
+  }
 }
 
 @media (max-width: 540px) {
@@ -253,6 +271,65 @@
   .task-filter-group {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .study-page-heading,
+  .study-section-heading,
+  .study-card-heading {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .study-add-toggle,
+  .study-date-controls > .button {
+    width: 100%;
+  }
+
+  .study-date-controls {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .study-date-field {
+    grid-column: 1 / -1;
+    grid-row: 1;
+  }
+
+  .study-form-fields {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .study-form-field-wide {
+    grid-column: auto;
+  }
+
+  .study-form-footer {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .study-form-actions {
+    width: 100%;
+  }
+
+  .study-form-actions .button {
+    flex: 1 1 0;
+  }
+
+  .study-session-card {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .study-session-actions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    padding-top: 0.6rem;
+    border-top: 1px solid var(--color-border);
+  }
+
+  .study-sample-notice,
+  .study-demo-note {
+    overflow-wrap: anywhere;
   }
 
   .task-filter-button {

@@ -41,12 +41,13 @@ LifeSync/
     ├── task-list.js
     ├── task-form.js
     ├── task-progress.js
-    └── task-dashboard.js
+    ├── task-dashboard.js
+    └── study-interface.js
 ```
 
 ## Navigation & Page Views
 
-The app uses a single shared header and a set of separate page sections in `index.html`. The Dashboard contains the welcome panel and overview cards. Activity, Hydration, Tasks, Study, Mood, and Profile & Goals each have their own page view. The Tasks page supports task management, selected-date views, title search, status filters, and Local Storage recovery. Study and Mood remain placeholders.
+The app uses a single shared header and a set of separate page sections in `index.html`. The Dashboard contains the welcome panel and overview cards. Activity, Hydration, Tasks, Study, Mood, and Profile & Goals each have their own page view. The Tasks page supports task management, selected-date views, title search, status filters, and Local Storage recovery. Study has a UI-only session preview with illustrative values; Mood remains a placeholder.
 
 `navigation.js` provides lightweight hash routing using `#dashboard`, `#activity`, `#hydration`, `#tasks`, `#study`, `#mood`, and `#profile`. It reveals one page view at a time, updates the active link and document title, sends unknown routes to Dashboard, and uses the browser's hash history for Back/Forward and refresh support. On smaller screens the same navigation becomes a button-controlled menu; Escape closes it and returns focus to the button.
 
@@ -54,7 +55,7 @@ The app uses a single shared header and a set of separate page sections in `inde
 
 The visual system uses Warm Sand CSS variables in `style.css`, reusable shared components in `components.css`, and responsive header, menu, and feature layouts in `responsive.css`. Feature accents distinguish the dashboard, activity, hydration, tasks, study, and mood while preserving a shared light/dark theme.
 
-**Navigation redesign status:** implemented with separate hash-routed page views. Activity and Hydration forms retain their existing modules and storage keys. Study and Mood remain placeholders. Hydration daily totals and dashboard progress are implemented.
+**Navigation redesign status:** implemented with separate hash-routed page views. Activity and Hydration forms retain their existing modules and storage keys. Study has an interface preview with no persistence or CRUD; Mood remains a placeholder. Hydration daily totals and dashboard progress are implemented.
 
 ## Activity & Walking Tracker
 
@@ -252,7 +253,7 @@ The implemented title/description limits and default `medium`/`personal` values 
 
 ## Milestone 06 — Study Tracker (Proposed)
 
-**Status: Stage 1 architecture proposal complete; implementation has not started.** The existing `#study` navigation route, Dashboard Study card, study accent color, and placeholder page will be reused. This proposal does not change application HTML, CSS, JavaScript, or storage.
+**Status: Stages 1–2 complete; Stage 3 and later are not implemented.** The existing `#study` navigation route, Dashboard Study card, and study accent color are reused. Stage 2 replaces the placeholder with a responsive UI preview and adds only `study-interface.js` for form/date demonstration behavior. It adds no persistence or real session CRUD.
 
 ### Existing architecture findings
 
@@ -351,8 +352,8 @@ Use associated visible labels, inline errors connected with `aria-describedby`, 
 
 ### Future implementation stages
 
-1. **Stage 1 — Architecture proposal (complete):** document current findings, proposed storage/data validation, module roles, Dashboard behavior, goal decision, risks, and test plan. No Study feature code was added.
-2. **Stage 2 — Study interface (proposed):** replace the Study placeholder with accessible, responsive semantic markup and Warm Sand component styles. No JavaScript persistence yet.
+1. **Stage 1 — Architecture proposal (complete):** document current findings, proposed storage/data validation, module roles, Dashboard behavior, goal decision, risks, and test plan.
+2. **Stage 2 — Study interface (complete):** replace the Study placeholder with accessible, responsive semantic markup and Warm Sand component styles. `study-interface.js` manages the UI-only date, form, focus, validation, and demo feedback. The sample values are visibly illustrative; nothing is saved or changed.
 3. **Stage 3 — Session CRUD and Local Storage (proposed):** implement validation, create/edit/delete, history rendering, and explicit corrupted-data recovery.
 4. **Stage 4 — Daily/weekly progress and Dashboard (proposed):** add pure calculations, selected-date summary, weekly consistency, and today's compact Dashboard card.
 5. **Stage 5 — Final verification (proposed):** test CRUD, date and subject grouping, corruption recovery, unrelated-key preservation, progress, Dashboard isolation, accessibility, themes, responsiveness, navigation, and regressions; update this document with actual outcomes.
@@ -367,7 +368,7 @@ Use associated visible labels, inline errors connected with `aria-describedby`, 
 
 ### Expected files for later implementation
 
-Create: `js/study-validation.js`, `js/study-data.js`, `js/study-progress.js`, `js/study-history.js`, `js/study-form.js`, and `js/study-dashboard.js`.
+Already created in Stage 2: `js/study-interface.js`. Later stages are expected to create `js/study-validation.js`, `js/study-data.js`, `js/study-progress.js`, `js/study-history.js`, `js/study-form.js`, and `js/study-dashboard.js` as described by their implementation stages.
 
 Modify: `index.html` (Study page and Dashboard card), `js/app.js` (initialize the two Study entry modules), `css/components.css` (Study components), `css/responsive.css` (Study layouts), and `project-architecture.md` (stage status and final structure). Reuse `js/storage.js`, `js/date.js`, `js/navigation.js`, `js/theme.js`, and existing Warm Sand tokens without changing their contracts. `README.md`, existing storage keys, and unrelated feature modules are not part of the planned implementation scope.
 
