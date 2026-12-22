@@ -8,7 +8,7 @@ import { initializeHydrationForm } from "./hydration-form.js";
 import { initializeHydrationDashboard } from "./hydration-dashboard.js";
 import { initializeTaskForm } from "./task-form.js";
 import { initializeTaskDashboard } from "./task-dashboard.js";
-import { initializeStudyInterface } from "./study-interface.js";
+import { initializeStudyForm } from "./study-form.js";
 
 function initializeApp() {
   initializeTheme();
@@ -21,7 +21,7 @@ function initializeApp() {
   initializeHydrationDashboard();
   initializeTaskDashboard();
   initializeTaskForm();
-  initializeStudyInterface();
+  initializeStudyForm();
 }
 
 initializeApp();

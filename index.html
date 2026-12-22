@@ -409,17 +409,15 @@
           </button>
         </header>
 
-        <p class="study-sample-notice">Illustrative sample values only. This preview does not show or save your study records.</p>
-
         <section class="study-overview-section" aria-labelledby="study-overview-title">
           <div class="section-heading study-section-heading">
             <div><p class="eyebrow">A quick snapshot</p><h3 id="study-overview-title">Daily overview</h3></div>
-            <p class="study-sample-label" id="study-overview-caption">Illustrative sample values for today</p>
+            <p class="study-placeholder-label" id="study-overview-caption">Daily summaries will be available in Stage 4.</p>
           </div>
           <div class="study-overview-grid" id="study-overview-cards">
-            <article class="study-stat-card"><p>Total study time</p><strong id="study-sample-total">195 min</strong><span>Sample</span></article>
-            <article class="study-stat-card"><p>Study sessions</p><strong id="study-sample-sessions">4</strong><span>Sample</span></article>
-            <article class="study-stat-card"><p>Subjects studied</p><strong id="study-sample-subjects">3</strong><span>Sample</span></article>
+            <article class="study-stat-card"><p>Total study time</p><strong id="study-total-time">—</strong><span>Calculated in Stage 4</span></article>
+            <article class="study-stat-card"><p>Study sessions</p><strong id="study-session-count">—</strong><span>Calculated in Stage 4</span></article>
+            <article class="study-stat-card"><p>Subjects studied</p><strong id="study-subject-count">—</strong><span>Calculated in Stage 4</span></article>
           </div>
         </section>
 
@@ -434,7 +432,7 @@
             <div class="form-field study-date-field">
               <label for="study-selected-date">Select study date</label>
               <input id="study-selected-date" name="selectedDate" type="date" required aria-describedby="study-date-help">
-              <p class="field-help" id="study-date-help">Future dates are unavailable. The displayed sessions are examples.</p>
+              <p class="field-help" id="study-date-help">Future dates are unavailable. Saved sessions for the selected date appear below.</p>
             </div>
             <button class="button button-secondary" id="study-next-day" type="button" aria-label="Show next day">Next day</button>
           </div>
@@ -477,7 +475,7 @@
               </div>
             </fieldset>
             <div class="study-form-footer">
-              <p class="study-form-status" id="study-form-status" role="status" aria-live="polite">Preview only. No session will be saved in this stage.</p>
+              <p class="study-form-status" id="study-form-status" role="status" aria-live="polite">Sessions are saved in this browser only.</p>
               <div class="study-form-actions">
                 <button class="button button-secondary" id="study-form-cancel" type="button">Cancel</button>
                 <button class="button button-primary" id="study-form-submit" type="submit">Save Session</button>
@@ -490,85 +488,37 @@
           <section class="study-breakdown-section" aria-labelledby="study-breakdown-title">
             <div class="study-card-heading">
               <div><p class="eyebrow">Time by subject</p><h3 id="study-breakdown-title">Subject breakdown</h3></div>
-              <span class="study-sample-chip">Sample</span>
+              <span class="study-stage-chip">Stage 4 summary</span>
             </div>
-            <ul class="study-subject-list" id="study-subject-list">
-              <li><span>Biology</span><strong>45 min</strong></li>
-              <li><span>Mathematics</span><strong>60 min</strong></li>
-              <li><span>JavaScript</span><strong>90 min</strong></li>
-            </ul>
-            <p class="study-empty-state" id="study-subject-empty" hidden>No illustrative subject totals for this date.</p>
+            <p class="study-placeholder-note" id="study-subject-placeholder">Subject totals will be calculated in Stage 4. Session records remain independent here.</p>
           </section>
 
           <section class="study-week-section" aria-labelledby="study-week-title">
             <div class="study-card-heading">
               <div><p class="eyebrow">Monday–Sunday</p><h3 id="study-week-title">Weekly summary</h3></div>
-              <span class="study-sample-chip">Sample</span>
+              <span class="study-stage-chip">Stage 4 summary</span>
             </div>
             <p class="study-week-range" id="study-week-range"></p>
             <dl class="study-week-stats">
-              <div><dt>Total study time</dt><dd id="study-week-total">405 min</dd></div>
-              <div><dt>Study sessions</dt><dd id="study-week-sessions">8</dd></div>
-              <div><dt>Days studied</dt><dd id="study-week-days">4</dd></div>
+              <div><dt>Total study time</dt><dd id="study-week-total">—</dd></div>
+              <div><dt>Study sessions</dt><dd id="study-week-sessions">—</dd></div>
+              <div><dt>Days studied</dt><dd id="study-week-days">—</dd></div>
             </dl>
-            <p class="study-sample-caption">Illustrative week totals, not calculated or saved data.</p>
+            <p class="study-placeholder-caption">Weekly totals will be calculated in Stage 4.</p>
           </section>
         </div>
 
         <section class="study-history-section" aria-labelledby="study-history-title">
           <div class="study-card-heading">
             <div><p class="eyebrow">Selected date</p><h3 id="study-history-title">Study session history</h3><p class="study-history-date" id="study-history-date"></p></div>
-            <span class="study-sample-chip">Sample sessions</span>
+              <span class="study-stage-chip">Saved sessions</span>
           </div>
-            <ul class="study-session-list" id="study-session-list">
-            <li class="study-session-card">
-              <div class="study-session-content">
-                <div class="study-session-title"><h4>Biology</h4><strong>25 min</strong></div>
-                <p class="study-session-notes">Reviewed cell structure and key terms.</p>
-                <time class="study-session-date" data-study-sample-date></time>
-              </div>
-              <div class="study-session-actions">
-                <button class="button button-secondary" type="button" data-study-demo-action="edit" data-study-subject="Biology" aria-label="Edit sample Biology session" aria-describedby="study-demo-note">Edit</button>
-                <button class="button button-secondary" type="button" data-study-demo-action="delete" data-study-subject="Biology" aria-label="Delete sample Biology session" aria-describedby="study-demo-note">Delete</button>
-              </div>
-            </li>
-            <li class="study-session-card">
-              <div class="study-session-content">
-                <div class="study-session-title"><h4>Biology</h4><strong>20 min</strong></div>
-                <p class="study-session-notes">Made flashcards for the vocabulary review.</p>
-                <time class="study-session-date" data-study-sample-date></time>
-              </div>
-              <div class="study-session-actions">
-                <button class="button button-secondary" type="button" data-study-demo-action="edit" data-study-subject="Biology" aria-label="Edit another sample Biology session" aria-describedby="study-demo-note">Edit</button>
-                <button class="button button-secondary" type="button" data-study-demo-action="delete" data-study-subject="Biology" aria-label="Delete another sample Biology session" aria-describedby="study-demo-note">Delete</button>
-              </div>
-            </li>
-            <li class="study-session-card">
-              <div class="study-session-content">
-                <div class="study-session-title"><h4>Mathematics</h4><strong>60 min</strong></div>
-                <p class="study-session-notes">Practiced linear equations and checked the worked examples.</p>
-                <time class="study-session-date" data-study-sample-date></time>
-              </div>
-              <div class="study-session-actions">
-                <button class="button button-secondary" type="button" data-study-demo-action="edit" data-study-subject="Mathematics" aria-label="Edit sample Mathematics session" aria-describedby="study-demo-note">Edit</button>
-                <button class="button button-secondary" type="button" data-study-demo-action="delete" data-study-subject="Mathematics" aria-label="Delete sample Mathematics session" aria-describedby="study-demo-note">Delete</button>
-              </div>
-            </li>
-            <li class="study-session-card">
-              <div class="study-session-content">
-                <div class="study-session-title"><h4>JavaScript</h4><strong>90 min</strong></div>
-                <p class="study-session-notes">Built a small practice page and reviewed event handling.</p>
-                <time class="study-session-date" data-study-sample-date></time>
-              </div>
-              <div class="study-session-actions">
-                <button class="button button-secondary" type="button" data-study-demo-action="edit" data-study-subject="JavaScript" aria-label="Edit sample JavaScript session" aria-describedby="study-demo-note">Edit</button>
-                <button class="button button-secondary" type="button" data-study-demo-action="delete" data-study-subject="JavaScript" aria-label="Delete sample JavaScript session" aria-describedby="study-demo-note">Delete</button>
-              </div>
-            </li>
-          </ul>
-          <p class="study-history-empty" id="study-history-empty" hidden>No illustrative sessions for this date. Saved records will appear here after session tracking is implemented.</p>
-          <p class="study-demo-note" id="study-demo-note">Edit and Delete are preview controls only. No sample session can be changed.</p>
-          <p class="study-interaction-status" id="study-interaction-status" role="status" aria-live="polite"></p>
+            <ul class="study-session-list" id="study-session-list" hidden></ul>
+            <p class="study-history-empty" id="study-history-empty">No study sessions are recorded for this date. Add a session to get started.</p>
+            <div class="study-history-footer">
+              <p class="study-interaction-status" id="study-interaction-status" role="status" aria-live="polite"></p>
+              <button class="button button-secondary" id="study-recovery-button" type="button" hidden>Clear corrupted Study data</button>
+            </div>
         </section>
       </section>
       <section class="feature-placeholder feature-page page-view" id="mood" hidden aria-labelledby="mood-title" tabindex="-1">
