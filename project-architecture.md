@@ -45,12 +45,14 @@ LifeSync/
     ├── study-validation.js
     ├── study-data.js
     ├── study-history.js
+    ├── study-progress.js
+    ├── study-dashboard.js
     └── study-form.js
 ```
 
 ## Navigation & Page Views
 
-The app uses a single shared header and a set of separate page sections in `index.html`. The Dashboard contains the welcome panel and overview cards. Activity, Hydration, Tasks, Study, Mood, and Profile & Goals each have their own page view. The Tasks page supports task management, selected-date views, title search, status filters, and Local Storage recovery. Study supports session create, edit, delete, selected-date history, and explicit recovery of invalid Study storage; its progress summaries and Dashboard metrics remain Stage 4 work. Mood remains a placeholder.
+The app uses a single shared header and separate hash-routed page sections in `index.html`. The Dashboard contains overview cards. Activity, Hydration, Tasks, Study, Mood, and Profile & Goals each have their own page view. Study supports saved session CRUD and daily, subject, and weekly summaries; Mood remains a placeholder.
 
 `navigation.js` provides lightweight hash routing using `#dashboard`, `#activity`, `#hydration`, `#tasks`, `#study`, `#mood`, and `#profile`. It reveals one page view at a time, updates the active link and document title, sends unknown routes to Dashboard, and uses the browser's hash history for Back/Forward and refresh support. On smaller screens the same navigation becomes a button-controlled menu; Escape closes it and returns focus to the button.
 
@@ -58,7 +60,7 @@ The app uses a single shared header and a set of separate page sections in `inde
 
 The visual system uses Warm Sand CSS variables in `style.css`, reusable shared components in `components.css`, and responsive header, menu, and feature layouts in `responsive.css`. Feature accents distinguish the dashboard, activity, hydration, tasks, study, and mood while preserving a shared light/dark theme.
 
-**Navigation redesign status:** implemented with separate hash-routed page views. Activity and Hydration forms retain their existing modules and storage keys. Study has an interface preview with no persistence or CRUD; Mood remains a placeholder. Hydration daily totals and dashboard progress are implemented.
+**Navigation redesign status:** implemented with separate hash-routed page views. Activity and Hydration retain their feature modules and storage keys. Study supports saved sessions and progress summaries; Mood remains a placeholder. Dashboard summaries refresh through their feature modules.
 
 ## Activity & Walking Tracker
 
@@ -256,123 +258,47 @@ The implemented title/description limits and default `medium`/`personal` values 
 
 ## Milestone 06 — Study Tracker
 
-**Status: Stages 1–3 complete; Stages 4–5 are proposed and not implemented.** The existing `#study` route, Dashboard Study card, and study accent color are reused. Stage 3 replaces the UI-only interface module with validation, data, history, and form modules. Study sessions now persist under `lifesync:study:v1`; daily/weekly calculations and Dashboard Study metrics remain deferred.
+**Status: Stages 1–4 complete; Stage 5 remains proposed.** Study reuses the existing `#study` route, Dashboard card, and `--color-study` accent. Sessions remain in the dedicated `lifesync:study:v1` `{ records: [...] }` collection. No study goal, additional storage key, or record structure change was introduced.
 
-### Existing architecture findings
+### Implemented Study modules
 
-- `navigation.js` already routes `#study` as its own page view and supports direct hash links, refresh, browser Back/Forward, active-link state, and the responsive navigation menu. `index.html` has a Study placeholder page and a Dashboard Study card linking to it.
-- `app.js` initializes each feature once. Existing feature code separates validation and persistence from form handling, history rendering, progress calculations, and Dashboard rendering.
-- `storage.js` provides guarded `readStorage`, `writeStorage`, `removeStorage`, and `hasStorageKey` helpers. Feature data modules use a dedicated versioned key, distinguish a missing key from unreadable or invalid data, and avoid writes while stored data is invalid. Explicit recovery removes only that feature's key after user confirmation.
-- `date.js` provides local `YYYY-MM-DD` date keys, validation, and locale-aware date formatting. Study dates use these helpers rather than slicing UTC timestamps.
-- Activity stores normalized measurements in `{ records: [...] }` and enforces one daily record. Hydration stores multiple records per day and supports record-ID CRUD. Study follows Hydration's multiple-record model. Task Management provides a close example of pure date-scoped progress calculation reused by a compact Dashboard card.
-- `lifesync:goals:v1` currently stores only `walking` and `hydration` goals. There is no configured study goal or study-goal UI. The CSS already defines `--color-study` in both themes, so the existing design tokens can be reused.
-- The Study page has functional session records and selected-date history. It has no daily/weekly calculations or functional Study Dashboard metrics yet; the summary areas remain clearly labelled Stage 4 placeholders.
+- `study-validation.js` validates user input and stored record structure.
+- `study-data.js` owns Study Local Storage CRUD and explicit key-only recovery. It preserves malformed data and blocks writes until the user confirms recovery.
+- `study-history.js` renders selected-date sessions and empty/recovery states using DOM text APIs.
+- `study-form.js` coordinates the form, selected date, validation feedback, history, and analytics updates.
+- `study-progress.js` contains pure daily, subject, weekly, and duration-formatting calculations. It has no DOM or storage access.
+- `study-dashboard.js` renders today's local-date summary and refreshes on route changes, focus, and visibility restoration.
 
-### Stage 3 functionality and workflows
+The Stage 2 `study-interface.js` preview was removed when the Stage 3 form and CRUD behavior replaced it. `app.js` initializes the Dashboard and Study form separately. The form calls the exported Dashboard refresh function after successful create, edit, delete, and explicit recovery; the Dashboard does not import the form module.
 
-Study sessions are independent records. A user can add a session by selecting a past or current local date, entering a subject or topic, entering a duration in whole minutes, and optionally adding notes. The selected-date history refreshes after save, edit, or deletion. The user can select an earlier date, edit a session without changing its ID or creation timestamp, or delete one session after confirmation. Daily totals, subject totals, and Dashboard summaries are deferred to Stage 4.
+### Study progress rules
 
-The Stage 3 Study page shows sessions for the selected date, sorted newest first. Each history row shows subject, duration, optional notes, and clear edit/delete controls. An empty selected date has a helpful empty state. A separate recent-history view is not part of Stage 3.
+Daily progress includes only valid records on the selected local date and returns total minutes, formatted duration, session count, and distinct subject count. Whole minutes remain canonical. Display formatting uses `0 min`, `1 hr`, `2 hrs`, and mixed values such as `1 hr 30 min`.
 
-Subject/topic is free text rather than a fixed subject catalog, so the feature works for school subjects, courses, skills, and self-directed learning. When Stage 4 adds subject totals, trimmed names should be grouped case-insensitively while preserving the first stored display spelling. No subtasks, schedules, reminders, timers, streak claims, or AI features are included.
+Subject breakdown trims subject names, groups them case-insensitively, preserves the first encountered display spelling, and returns total minutes and session count. Groups sort by total minutes descending, then by subject name for deterministic ties. Stored records are not modified.
 
-### Local Storage model
+Weekly summaries use the local calendar week from Monday through Sunday. They return the week start and end, total minutes, total sessions, distinct study days, and seven daily totals including zeros. Each day is calculated from local date keys; future or invalid sessions are not counted. The Study page displays textual totals with a decorative seven-day bar distribution, so values remain readable without relying on bar size or color.
 
-Use the dedicated key `lifesync:study:v1` and the existing collection envelope:
+### Study page and Dashboard behavior
 
-```js
-{
-  records: [
-    {
-      id: "unique-session-id",
-      subject: "Biology",
-      date: "2026-12-18",
-      durationMinutes: 45,
-      notes: "Reviewed cell structure",
-      createdAt: "2026-12-18T10:15:00.000Z",
-      updatedAt: "2026-12-18T10:15:00.000Z"
-    }
-  ]
-}
-```
+The Study page's daily overview, subject breakdown, weekly summary, and seven-day distribution all follow its selected date. Changing that date does not affect the Dashboard. The Dashboard always asks for today's local date, shows today's total study duration and session count, excludes historical records, and provides a helpful no-sessions state with a link to Study.
 
-- `id`: stable, unique string used to edit or delete exactly one session. Generate with `crypto.randomUUID()` when available and a collision-checked fallback consistent with Activity and Tasks.
-- `subject`: required, trimmed subject or learning topic. Preserve the user's capitalization for display.
-- `date`: required real local `YYYY-MM-DD` calendar date, stored independently from timestamps. Past dates and today are valid; future dates are rejected because this records completed study, not planned sessions.
-- `durationMinutes`: positive integer canonical duration. Store whole minutes rather than decimal hours to avoid floating point values and make totals straightforward. One session may be 1–1,440 minutes; multiple sessions per date and subject are allowed, and there is no separate daily cap.
-- `notes`: optional trimmed text. Store an empty string when omitted so records keep one predictable shape.
-- `createdAt`: canonical ISO timestamp set on creation and retained during edits.
-- `updatedAt`: canonical ISO timestamp refreshed on edits; it must be valid and not earlier than `createdAt`.
+Create, edit, and delete refresh the history, selected-date summaries, and Dashboard. The Dashboard also refreshes on route changes, window focus, and visibility restoration. Invalid Study data produces unavailable states; the progress modules do not bypass recovery or invent values.
 
-Keep the exact record fields consistent, reject duplicate IDs across the collection, and sort returned records by `date` descending, then `createdAt` descending, then ID for deterministic ties. Multiple records with the same date, subject, and timestamp remain valid as long as their IDs are unique.
+The daily and weekly summaries use the shared Warm Sand variables, including `--color-study`, and follow the existing light/dark theme. The weekly distribution is a semantic ordered list; text labels provide weekday and duration while bars are decorative and hidden from assistive technology. No charting dependency was added.
 
-### Validation and data integrity
+### Storage and validation contract
 
-- Require a subject/topic of 1–100 characters after trimming. Reject whitespace-only input; do not silently truncate overlong values.
-- Require duration to be a whole number from 1 through 1,440 minutes. The 24-hour per-session ceiling is a broad upper bound for an individual entry, not a daily limit. Multiple session records may sum to more than 1,440 minutes; the feature does not infer overlaps because it does not store start/end times.
-- Accept an optional notes field of 0–2,000 characters after trimming. Whitespace-only notes normalize to `""`; overlong notes are rejected with a nearby message.
-- Require a valid `date.js` date key from the supported year range through today's local date. Reject future dates and impossible calendar dates.
-- Require IDs to be non-empty strings within 100 characters and unique in the collection. Require timestamps to be canonical ISO strings and `updatedAt >= createdAt`.
-- Treat a missing key as an empty collection. Treat malformed JSON, a wrong collection shape, extra/missing record fields, malformed records, or duplicate IDs as invalid data. Validate the complete collection rather than silently dropping individual records.
-- On invalid data, preserve the existing raw key, display an accessible explanation, and block create/edit/delete writes. Offer an explicit confirmation before recovery. Recovery removes only `lifesync:study:v1`; it never changes profile, goals, activity, hydration, tasks, or theme data.
-- Reuse `storage.js`; check write/remove return values and show a clear failure if browser storage is unavailable. Do not add a backup or secondary key.
+A study record stores a stable unique `id`, trimmed `subject`, local `date`, positive whole `durationMinutes`, trimmed optional `notes`, and ISO `createdAt`/`updatedAt` timestamps. Subjects are 1–100 characters; duration is 1–1,440 minutes per session; notes are at most 2,000 characters. Multiple records can share a date or subject. Daily totals can exceed the per-session maximum.
 
-### Progress and consistency calculations
+Missing storage means an empty collection. Malformed JSON, invalid collection shape, malformed records, or duplicate IDs remain preserved and block writes. Recovery requires explicit confirmation and removes only `lifesync:study:v1`; unrelated profile, goal, activity, hydration, task, and theme data remains untouched.
 
-`study-progress.js` should provide DOM-free functions over validated session records:
+### Milestone stages
 
-- Daily summary for an exact selected date: total minutes, session count, and minutes grouped by subject.
-- Weekly summary for the calendar week containing a supplied date: total minutes and number of distinct dates with at least one recorded session. Use local date keys and the existing date helpers; do not save derived summaries.
+1. **Stage 1 — Architecture proposal (complete):** document existing conventions, data model, validation, module boundaries, and data safety.
+2. **Stage 2 — Study interface (complete):** add accessible, responsive Warm Sand Study UI.
+3. **Stage 3 — Session CRUD and Local Storage (complete):** validate and persist sessions, render selected-date history, and add explicit corrupted-data recovery.
+4. **Stage 4 — Progress and Dashboard integration (complete):** add daily and subject totals, Monday–Sunday summaries, the seven-day distribution, and today's Dashboard activity.
+5. **Stage 5 — Final verification (proposed):** complete browser interaction, accessibility, theme, responsive, navigation, and regression checks and document actual results.
 
-Weekly totals are useful for understanding consistency and require no new storage. The initial UI can show this small week summary alongside the selected-day summary. Do not label activity a streak or claim a goal was met unless such a goal is explicitly configured.
-
-### Study goal recommendation
-
-Do not add a daily study goal in Milestone 06 Stage 1, and do not change the existing `lifesync:goals:v1` structure or Profile & Goals behavior. The current app has no study target; the Study page and Dashboard can accurately report recorded time and session count without one. If a study goal is approved later, use a separate `lifesync:study-goal:v1` value and study-specific setup/reset flow rather than extending the shared goals record. That keeps the existing walking and hydration goal formats and recovery behavior isolated. Until that later decision, no goal progress indicator is rendered.
-
-### Dashboard integration
-
-Reuse the existing Dashboard Study card and its `#study` link. After implementation, show today's total recorded study time and today's session count, using `getLocalDateKey()` every time the Dashboard summary is refreshed. An empty day should say that no sessions have been recorded, rather than imply the user studied for zero time. Keep the card compact and link to the full Study page. The Study page uses its selected date; the Dashboard always uses today's local date. Both call the same `study-progress.js` functions so calculation rules do not diverge. A progress bar is deferred until a study goal exists.
-
-Refresh today's card after session create, edit, and delete; on route changes, window focus, and visibility restoration, following the Activity, Hydration, and Tasks refresh conventions. The Study form can call an exported Dashboard refresh function after successful mutations; the Dashboard imports only study data and progress modules to avoid circular dependencies.
-
-### Module responsibilities and planned additions
-
-- `study-validation.js` — validate form values and stored record shapes; export subject, duration, notes, date, ID, and timestamp rules. No DOM access.
-- `study-data.js` — own `lifesync:study:v1`; load the validated collection, generate unique IDs/timestamps, create/update/delete records by ID, sort results, report invalid storage without writing it, and expose explicit key-only recovery. Reuse `storage.js`. No DOM access.
-- `study-progress.js` — calculate selected-day totals, subject totals, and weekly summaries from records. Pure calculation module with no DOM or storage access.
-- `study-history.js` — render selected-date sessions, empty/recovery states, and accessible edit/delete controls using `textContent`. DOM access is limited to rendering.
-- `study-form.js` — initialize the Study page once; manage form values, selected date, edit ID, validation messages, confirmations, event listeners, status announcements, and calls into data/history modules. It refreshes selected-date history after CRUD operations.
-- `study-dashboard.js` — load validated study data and render today's compact card using `study-progress.js`; refresh on route/visibility lifecycle events and expose a refresh function for the form. DOM access is limited to the Dashboard card.
-
-`app.js` initializes the Study form once after shared theme/navigation/date setup. The form coordinates UI and calls data, validation, and history helpers. History receives validated records and view state. Stage 4 may add Dashboard initialization and progress calculations. No module writes directly to another feature's key, and no new shared date, storage, or theme utility is needed.
-
-### UI, accessibility, and responsive design
-
-The Study page contains a selected-date control, labeled add/edit session form, Stage 4 summary placeholders, selected-date history, and empty/recovery/status messages. Keep the existing Study route, Dashboard layout, and Warm Sand design. Reuse `--color-study`, shared card/form/button styles, CSS variables, and current light/dark themes; do not change `style.css` unless an existing token is found insufficient during implementation.
-
-Use associated visible labels, inline errors connected with `aria-describedby`, `aria-invalid` while a field is invalid, and live status text for save/delete/recovery results. Give edit/delete buttons names that identify the subject and date. Keep keyboard focus visible and restore focus predictably after editor close/save. Use `<time datetime="...">` for dates, semantic list/group headings for history, and accessible text beside any future progress visualization. On mobile, stack form, summary, and history regions; let row actions wrap without horizontal overflow. Preserve desktop/tablet layouts and both themes.
-
-### Future implementation stages
-
-1. **Stage 1 — Architecture proposal (complete):** document current findings, proposed storage/data validation, module roles, Dashboard behavior, goal decision, risks, and test plan.
-2. **Stage 2 — Study interface (complete):** replace the Study placeholder with accessible, responsive semantic markup and Warm Sand component styles. The initial interface was UI-only; its demo behavior has since been replaced by Stage 3 functionality.
-3. **Stage 3 — Session CRUD and Local Storage (complete):** validate sessions, create/edit/delete records, render selected-date history, and preserve invalid data until the user confirms key-only recovery. Stage 3 does not calculate daily/weekly totals or populate the Dashboard Study card.
-4. **Stage 4 — Daily/weekly progress and Dashboard (proposed):** add pure calculations, selected-date summary, weekly consistency, and today's compact Dashboard card.
-5. **Stage 5 — Final verification (proposed):** test CRUD, date and subject grouping, corruption recovery, unrelated-key preservation, progress, Dashboard isolation, accessibility, themes, responsiveness, navigation, and regressions; update this document with actual outcomes.
-
-### Risks and future testing plan
-
-- Long histories can increase Local Storage parsing and DOM rendering time. The selected-date list remains complete. If use grows, consider explicit pagination in a later approved change rather than silently discarding records.
-- Free-text subjects can differ in spacing or spelling. Trim input and group case-insensitively for calculations, but do not attempt fuzzy matching or rewrite the stored display text.
-- Duration is self-reported, and records have no start/end time. The app cannot detect overlapping sessions or verify actual focus time; describe totals as recorded study time.
-- Browser storage is device/browser-local and can be cleared by the user or browser. Do not imply cloud backup or synchronization.
-- Later implementation should test empty/whitespace subjects, duration boundaries and decimals, optional notes, invalid/future dates, multiple same-date/same-subject sessions, edit ID/timestamp behavior, selected-day and weekly calculations, today's Dashboard isolation, malformed JSON/records/duplicate IDs, confirmed recovery, unrelated-key preservation, refresh persistence, keyboard/screen-reader labels, both themes, and narrow through desktop layouts.
-
-### Stage 3 files and later implementation
-
-Stage 3 created `js/study-validation.js`, `js/study-data.js`, `js/study-history.js`, and `js/study-form.js`; `js/study-interface.js` was removed after its UI-only responsibilities moved into the functional form module. Stage 4 is expected to add `js/study-progress.js` and `js/study-dashboard.js` for derived summaries and Dashboard integration. Stage 5 remains verification and documentation.
-
-Stage 3 modified: `index.html` (Study page), `js/app.js` (Study form initialization), `css/components.css` (Study components), `css/responsive.css` (Study layouts), and `project-architecture.md` (stage status and final structure). Reuse `js/storage.js`, `js/date.js`, `js/navigation.js`, `js/theme.js`, and existing Warm Sand tokens without changing their contracts. `README.md`, existing storage keys, and unrelated feature modules are not part of the planned implementation scope.
-
-**Suggested Stage 1 commit message:** `docs: propose study tracker architecture`
+No AI assistant, backend, study goal, reminders, recurring sessions, or unrelated feature changes are part of Milestone 06.

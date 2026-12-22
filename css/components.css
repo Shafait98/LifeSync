@@ -1998,6 +1998,62 @@
   font-weight: 650;
 }
 
+.study-dashboard-detail {
+  margin-top: 0.45rem;
+  color: var(--color-muted);
+  font-size: 0.75rem;
+  overflow-wrap: anywhere;
+}
+
+.study-week-distribution-title {
+  margin: 1.1rem 0 0.6rem;
+  font-size: 0.82rem;
+}
+
+.study-week-days {
+  display: grid;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.study-week-days li {
+  display: grid;
+  grid-template-columns: 2.4rem minmax(2rem, 1fr) minmax(4.9rem, auto);
+  align-items: center;
+  gap: 0.55rem;
+  min-width: 0;
+}
+
+.study-week-day-name,
+.study-week-day-duration {
+  color: var(--color-muted);
+  font-size: 0.72rem;
+}
+
+.study-week-day-duration {
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+
+.study-week-bar {
+  display: block;
+  height: 0.55rem;
+  min-width: 0;
+  overflow: hidden;
+  border-radius: 999px;
+  background: var(--color-surface);
+}
+
+.study-week-bar > span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--color-study);
+  transition: width 180ms ease;
+}
+
 .study-form-panel[hidden],
 .study-session-list[hidden],
 .study-subject-list[hidden],

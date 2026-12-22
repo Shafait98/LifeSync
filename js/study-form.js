@@ -3,12 +3,18 @@ import {
   clearStudySessions,
   createStudySession,
   deleteStudySession,
-  getStudySessionsForDate,
   loadStudySessions,
   updateStudySession,
 } from "./study-data.js";
 import { isValidStudyDate, validateStudySession } from "./study-validation.js";
 import { renderStudyHistory } from "./study-history.js";
+import {
+  calculateDailyStudyProgress,
+  calculateSubjectStudyBreakdown,
+  calculateWeeklyStudySummary,
+  formatStudyDuration,
+} from "./study-progress.js";
+import { refreshStudyDashboard } from "./study-dashboard.js";
 
 const EARLIEST_STUDY_DATE = "2000-01-01";
 
@@ -19,6 +25,96 @@ function dateFromKey(dateKey) {
 
 function dateToKey(date) {
   return getLocalDateKey(date);
+}
+
+function renderStudyAnalytics(records, selectedDate, storageIsInvalid) {
+  const dailyTime = document.getElementById("study-total-time");
+  const dailySessions = document.getElementById("study-session-count");
+  const dailySubjects = document.getElementById("study-subject-count");
+  const dailyCaption = document.getElementById("study-overview-caption");
+  const subjectList = document.getElementById("study-subject-list");
+  const subjectEmpty = document.getElementById("study-subject-empty");
+  const weekRange = document.getElementById("study-week-range");
+  const weekTime = document.getElementById("study-week-total");
+  const weekSessions = document.getElementById("study-week-sessions");
+  const weekDays = document.getElementById("study-week-days");
+  const weekDistribution = document.getElementById("study-week-distribution");
+
+  if (storageIsInvalid) {
+    if (dailyTime) dailyTime.textContent = "Unavailable";
+    if (dailySessions) dailySessions.textContent = "Unavailable";
+    if (dailySubjects) dailySubjects.textContent = "Unavailable";
+    if (dailyCaption) dailyCaption.textContent = "Saved Study data needs recovery.";
+    if (subjectList) subjectList.replaceChildren();
+    if (subjectList) subjectList.hidden = true;
+    if (subjectEmpty) {
+      subjectEmpty.textContent = "Subject totals are unavailable until the saved Study data is recovered.";
+      subjectEmpty.hidden = false;
+    }
+    if (weekRange) weekRange.textContent = "Weekly totals unavailable";
+    if (weekTime) weekTime.textContent = "Unavailable";
+    if (weekSessions) weekSessions.textContent = "Unavailable";
+    if (weekDays) weekDays.textContent = "Unavailable";
+    if (weekDistribution) weekDistribution.replaceChildren();
+    return;
+  }
+
+  const today = getLocalDateKey();
+  const daily = calculateDailyStudyProgress(records, selectedDate, today);
+  const subjects = calculateSubjectStudyBreakdown(records, selectedDate, today);
+  const weekly = calculateWeeklyStudySummary(records, selectedDate, today);
+  if (dailyTime) dailyTime.textContent = daily.formattedDuration;
+  if (dailySessions) dailySessions.textContent = String(daily.sessionCount);
+  if (dailySubjects) dailySubjects.textContent = String(daily.distinctSubjectCount);
+  if (dailyCaption) dailyCaption.textContent = `For ${formatDateKey(selectedDate)}.`;
+
+  if (subjectList) {
+    subjectList.replaceChildren(...subjects.map((subject) => {
+      const item = document.createElement("li");
+      const name = document.createElement("span");
+      name.textContent = subject.subject;
+      const details = document.createElement("strong");
+      details.textContent = `${formatStudyDuration(subject.totalMinutes)} · ${subject.sessionCount} ${subject.sessionCount === 1 ? "session" : "sessions"}`;
+      item.append(name, details);
+      return item;
+    }));
+    subjectList.hidden = subjects.length === 0;
+  }
+  if (subjectEmpty) {
+    subjectEmpty.textContent = "No subjects studied on this date yet.";
+    subjectEmpty.hidden = subjects.length > 0;
+  }
+
+  if (weekRange) {
+    const dateOptions = { month: "short", day: "numeric", year: "numeric" };
+    weekRange.textContent = `${formatDateKey(weekly.weekStart, dateOptions)} – ${formatDateKey(weekly.weekEnd, dateOptions)}`;
+  }
+  if (weekTime) weekTime.textContent = formatStudyDuration(weekly.totalMinutes);
+  if (weekSessions) weekSessions.textContent = String(weekly.sessionCount);
+  if (weekDays) weekDays.textContent = String(weekly.daysStudied);
+  if (weekDistribution) {
+    const largestDay = Math.max(0, ...weekly.dailyTotals.map((day) => day.totalMinutes));
+    weekDistribution.replaceChildren(...weekly.dailyTotals.map((day) => {
+      const item = document.createElement("li");
+      const [year, month, dateNumber] = day.date.split("-").map(Number);
+      const date = new Date(year, month - 1, dateNumber, 12);
+      const dayName = new Intl.DateTimeFormat(undefined, { weekday: "short" }).format(date);
+      const label = document.createElement("span");
+      label.className = "study-week-day-name";
+      label.textContent = dayName;
+      const bar = document.createElement("span");
+      bar.className = "study-week-bar";
+      bar.setAttribute("aria-hidden", "true");
+      const fill = document.createElement("span");
+      fill.style.width = largestDay > 0 ? `${(day.totalMinutes / largestDay) * 100}%` : "0%";
+      bar.append(fill);
+      const duration = document.createElement("span");
+      duration.className = "study-week-day-duration";
+      duration.textContent = formatStudyDuration(day.totalMinutes);
+      item.append(label, bar, duration);
+      return item;
+    }));
+  }
 }
 
 export function initializeStudyForm() {
@@ -117,16 +213,17 @@ export function initializeStudyForm() {
   }
 
   function renderSessions() {
-    const result = getStudySessionsForDate(selectedDate, today);
-    renderStudyHistory(result.records, selectedDate, { status: storageIsInvalid ? "invalid" : result.status });
+    const loaded = loadStudySessions();
+    sessions = loaded.records;
+    storageIsInvalid = loaded.status === "invalid";
+    const selectedRecords = sessions.filter((session) => session.date === selectedDate);
+    renderStudyHistory(selectedRecords, selectedDate, { status: storageIsInvalid ? "invalid" : loaded.status });
+    renderStudyAnalytics(sessions, selectedDate, storageIsInvalid);
     if (recoveryButton) recoveryButton.hidden = !storageIsInvalid;
     submitButton.disabled = storageIsInvalid || isSaving;
   }
 
   function refreshSessions(message = "", state = "") {
-    const loaded = loadStudySessions();
-    sessions = loaded.records;
-    storageIsInvalid = loaded.status === "invalid";
     renderSessions();
 
     if (storageIsInvalid) {
@@ -284,6 +381,7 @@ export function initializeStudyForm() {
     storageIsInvalid = false;
     resetForm();
     renderSessions();
+    refreshStudyDashboard();
     setFormOpen(false, true);
     setStatus(pageStatus, `${wasEditing ? "Updated" : "Saved"} the ${savedSession.subject} study session for ${formatDateKey(savedSession.date)}.`, "success");
   });
@@ -312,6 +410,7 @@ export function initializeStudyForm() {
         setFormOpen(false);
       }
       renderSessions();
+      refreshStudyDashboard();
       setStatus(pageStatus, `Deleted the ${session.subject} study session from ${formatDateKey(session.date)}.`, "success");
       addButton.focus();
     }
@@ -328,6 +427,7 @@ export function initializeStudyForm() {
     sessions = [];
     storageIsInvalid = false;
     renderSessions();
+    refreshStudyDashboard();
     resetForm();
     setStatus(pageStatus, "Damaged Study data was cleared. Other LifeSync data was left unchanged.", "success");
   });
