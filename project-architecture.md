@@ -258,7 +258,7 @@ The implemented title/description limits and default `medium`/`personal` values 
 
 ## Milestone 06 — Study Tracker
 
-**Status: Stages 1–4 complete; Stage 5 remains proposed.** Study reuses the existing `#study` route, Dashboard card, and `--color-study` accent. Sessions remain in the dedicated `lifesync:study:v1` `{ records: [...] }` collection. No study goal, additional storage key, or record structure change was introduced.
+**Status: Stages 1–4 complete; Stage 5 is incomplete and browser verification remains blocked. Milestone 06 is not closed.** Study reuses the existing `#study` route, Dashboard card, and `--color-study` accent. Sessions remain in the dedicated `lifesync:study:v1` `{ records: [...] }` collection. No study goal, additional storage key, or record structure change was introduced.
 
 ### Implemented Study modules
 
@@ -299,6 +299,14 @@ Missing storage means an empty collection. Malformed JSON, invalid collection sh
 2. **Stage 2 — Study interface (complete):** add accessible, responsive Warm Sand Study UI.
 3. **Stage 3 — Session CRUD and Local Storage (complete):** validate and persist sessions, render selected-date history, and add explicit corrupted-data recovery.
 4. **Stage 4 — Progress and Dashboard integration (complete):** add daily and subject totals, Monday–Sunday summaries, the seven-day distribution, and today's Dashboard activity.
-5. **Stage 5 — Final verification (proposed):** complete browser interaction, accessibility, theme, responsive, navigation, and regression checks and document actual results.
+5. **Stage 5 — Final verification (incomplete):** automated code-level and calculation checks passed. Browser interaction, accessibility, theme, responsive, console/network, and cross-feature regression verification remains outstanding because the available browser runner could not render the page.
 
+
+### Stage 5 verification record
+
+Automated checks passed for syntax across all 37 JavaScript modules, relative import resolution, 214 unique HTML IDs, and label/ARIA references. Controlled Node tests passed for Study validation and storage safety, daily totals, subject grouping, duration formatting, Monday–Sunday week boundaries, seven daily totals, Dashboard synchronization, and invalid-storage preservation. `git diff --check` passed.
+
+Real-browser verification was attempted with Chrome 159.0.8154.113 and a local HTTP server using an isolated profile. Chrome exited before rendering the page because its GPU process was unusable in this environment; the debugging endpoint also did not become available. Edge was installed, but its debugging endpoint likewise could not be reached. No browser interaction, viewport, theme, accessibility, console, network, or full regression result is claimed as passed.
+
+Stage 5 remains open until browser checks are run in a working browser environment. The feature has no code-level issue identified by the automated checks, but browser behavior and visual layout remain unverified.
 No AI assistant, backend, study goal, reminders, recurring sessions, or unrelated feature changes are part of Milestone 06.
