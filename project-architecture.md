@@ -310,3 +310,138 @@ Real-browser verification was attempted with Chrome 159.0.8154.113 and a local H
 
 Stage 5 remains open until browser checks are run in a working browser environment. The feature has no code-level issue identified by the automated checks, but browser behavior and visual layout remain unverified.
 No AI assistant, backend, study goal, reminders, recurring sessions, or unrelated feature changes are part of Milestone 06.
+## Milestone 07 — Mood Tracker
+
+**Status: Stage 1 architecture proposal complete; Stages 2–5 are proposed and not implemented.** The README lists Mood Tracker as a planned LifeSync feature, but the current Mood page remains a placeholder. There is no Mood-specific JavaScript, Local Storage key, saved mood data, or analytics yet.
+
+### Existing architecture findings
+
+- `index.html` already contains a Mood navigation link, `#mood` page view, Dashboard Mood card, and link. `navigation.js` already routes `#mood`, handles direct links and browser history, and closes the mobile menu after selection. Stage 2 should replace the placeholder content without adding another route or changing navigation.
+- `style.css` defines the existing `--color-mood` token. Shared cards, forms, buttons, focus states, and responsive page layouts are in `components.css` and `responsive.css`. Reuse these and the existing light/dark themes; do not add a separate design system.
+- Feature modules use `app.js` for one-time initialization and separate validation, data, form, history/rendering, progress, and Dashboard responsibilities. Activity, Hydration, Tasks, and Study use their own versioned Local Storage keys and reuse shared utilities.
+- `storage.js` provides guarded JSON read/write/remove and key-existence helpers. Existing feature data modules distinguish a missing key from invalid content, validate the complete collection, block writes when data is invalid, and expose explicit recovery that removes only the feature's key.
+- `date.js` provides local `YYYY-MM-DD` keys, real-date validation, and local date formatting. Mood dates should use these helpers instead of deriving calendar dates from UTC timestamps.
+- Mood contains personal reflections. Notes should remain browser-local, render as plain text, and never be sent to an external service or third-party analytics provider.
+
+### Proposed functionality and daily-entry rule
+
+Allow one primary mood entry per local calendar date. A user can select one of five moods, optionally add a short note, and later edit or delete that date's entry. If an entry already exists for the selected date, the interface should load it for editing; creation must not silently add a second entry. The data module must also enforce date uniqueness so this rule does not depend only on the form.
+
+One entry per date is a practical first version: it keeps the daily view, weekly counts, and monthly calendar easy to understand, while still allowing corrections through editing. It represents one self-reported daily snapshot and does not claim to describe every mood change during that day.
+
+Use these stable values and labels:
+
+| Stored value | Display label | Summary score |
+| --- | --- | ---: |
+| `very-bad` | Very Bad | 1 |
+| `bad` | Bad | 2 |
+| `okay` | Okay | 3 |
+| `good` | Good | 4 |
+| `very-good` | Very Good | 5 |
+
+Use a native radio group with one labeled choice per mood so keyboard selection works with standard radio keys. Text labels carry the meaning. Emoji are not recommended as the primary indicator because appearance and interpretation vary across platforms; any optional small symbol must be decorative and must not replace the visible label or accessible name. Do not use color as the only distinction.
+
+Notes are optional, trimmed plain text, with a proposed maximum of 1,000 characters. Empty and whitespace-only notes normalize to an empty string. Reject overlong notes rather than truncating them. Render with `textContent`, never as HTML.
+
+### Proposed storage model
+
+Use only the dedicated key `lifesync:mood:v1`, with the established `{ records: [...] }` collection shape:
+
+```js
+{
+  records: [
+    {
+      id: "unique-mood-id",
+      date: "2026-12-26",
+      mood: "good",
+      notes: "Had a productive and peaceful day.",
+      createdAt: "2026-12-26T10:15:00.000Z",
+      updatedAt: "2026-12-26T10:15:00.000Z"
+    }
+  ]
+}
+```
+
+- `id` is a stable unique string used by edit/delete. Generate with `crypto.randomUUID()` where available, with a collision-checked fallback consistent with existing data modules.
+- `date` is a real local `YYYY-MM-DD` key. Today and past dates are valid; future dates are rejected.
+- `mood` is exactly one of the five stored values above. Display labels are not stored as identifiers.
+- `notes` is trimmed text from 0–1,000 characters. Store `""` when omitted to keep one predictable record shape.
+- `createdAt` is a canonical ISO timestamp set on creation and retained during edits. `updatedAt` is a canonical ISO timestamp changed on edit and not earlier than `createdAt`.
+
+Keep exactly one record per date. Sort records by date descending, then by stable ID for deterministic ordering. Do not store calculated averages, distributions, or calendar summaries; calculate them from validated records when needed.
+
+### Validation and data integrity
+
+- Require a recognized mood value; reject missing, incorrectly cased, or unknown values.
+- Require a real date accepted by `isValidDateKey()` and no later than today's local date. Reject missing dates, impossible dates, and future dates.
+- Trim notes, permit empty notes, and enforce the 1,000-character maximum after trimming. Reject non-string notes and overlong values.
+- Require non-empty IDs within the existing 100-character limit, unique across the collection. Validate canonical ISO timestamps and require `updatedAt >= createdAt`.
+- Treat a missing key as an empty collection and `{ records: [] }` as a valid empty collection.
+- Treat malformed JSON, a wrong collection shape, missing or extra record fields, invalid mood/date/notes/timestamps, duplicate IDs, or duplicate dates as an invalid collection. Validate the entire collection; do not silently drop a bad record or partially repair the collection.
+- Preserve invalid raw data and block create, edit, and delete writes until the user explicitly confirms recovery. Recovery removes only `lifesync:mood:v1`, leaving Profile, Goals, Activity, Hydration, Tasks, Study, and Theme data unchanged.
+- Reuse `storage.js`; do not add another storage abstraction, backup key, or Mood-specific auxiliary key. Report failed writes/removals clearly.
+
+### Daily, weekly, and monthly analytics
+
+`mood-progress.js` should contain DOM-free calculations over validated records and supplied local date keys.
+
+- **Daily view:** return the selected date and its one mood entry, including optional notes. A missing entry stays missing and receives an explicit empty state; it is never filled with `okay` or another default mood.
+- **Weekly view:** use the Monday–Sunday local calendar week. Return seven daily slots, with either the recorded mood or an explicit no-entry value; days with no record do not count as neutral. Include recorded-day count and a distribution count for each of the five categories. Calculate an average only from recorded entries using the 1–5 mapping above, rounded to one decimal place; show it as a simple summary of self-reported choices, not a clinical measure.
+- **Monthly view:** use the selected local calendar month. Return its actual calendar dates, recorded-day count, five-category distribution, most frequently selected mood, and optional average from recorded entries only. If several moods tie for most frequent, display all tied moods rather than arbitrarily hiding the tie. The calendar marks recorded dates with their text mood labels; missing dates remain visibly unrecorded and are not assigned a score.
+- **Dashboard:** show only today's mood and a link to `#mood`. If today has no entry, show a gentle prompt to record one. Never substitute a historical mood for today's value.
+
+The numeric average treats the five ordered labels as equally spaced for a compact summary. The distribution and individual dates should remain primary, and the average must not be presented as a diagnosis, clinical measurement, or recommendation. Do not infer a trend or condition from missing records.
+
+### Proposed module responsibilities
+
+- `mood-validation.js` — validate form values and complete stored-record shapes, including mood enum, local date, notes, ID, timestamps, and one-record-per-date constraints. No DOM access.
+- `mood-data.js` — own `lifesync:mood:v1`; load validated records, retrieve by date, create/update/delete by stable ID, preserve invalid data, and expose confirmed key-only recovery. Reuse `storage.js`; no DOM access.
+- `mood-form.js` — initialize the page once; coordinate native mood radio selection, notes, selected date, edit state, validation messages, save/delete confirmations, status announcements, and refresh calls.
+- `mood-history.js` — render the selected date's entry and history/calendar states with safe text APIs and accessible edit/delete controls. It should not calculate averages or distributions.
+- `mood-progress.js` — calculate weekly/monthly date slots, distributions, recorded-day counts, most-frequent mood, and optional averages. Pure functions only; no DOM or storage access.
+- `mood-dashboard.js` — load validated data and render today's entry or empty/recovery state. Refresh after Mood mutations and on route, focus, and visibility restoration. Keep the Dashboard independent of the selected Mood date.
+
+`app.js` should initialize the Mood Dashboard and Mood page once. The form may import the Dashboard refresh function after a successful mutation; the Dashboard should import only data and progress modules, avoiding circular dependencies. No existing feature key or module contract needs to change.
+
+### Proposed page and accessibility
+
+Replace only the existing `#mood` placeholder with a semantic page using the current heading and card patterns:
+
+1. Mood Tracker heading and short personal-reflection description.
+2. Selected local date control with previous/next date navigation, where consistent with existing pages; do not allow future dates.
+3. A labeled radio group for the five moods, optional notes textarea, inline validation, and save/update action.
+4. Selected-date mood summary and a clear no-entry state.
+5. Mood history with edit/delete actions.
+6. Weekly summary and a monthly calendar/insights section when Stage 4 is implemented.
+
+Use associated labels, `aria-describedby` for help/errors, `aria-invalid` only when a field is invalid, and a live status for save/delete/recovery results. Keep keyboard focus visible and predictable. Mood names and no-entry states must be understandable without color or decorative symbols. Reuse Warm Sand cards, typography, `--color-mood`, responsive breakpoints, and both themes.
+
+Mood notes are private reflections. Keep them in local browser storage, do not transmit them, and do not add third-party analytics. Provide explicit delete behavior and clear only the Mood key during confirmed recovery. The feature must remain a self-reflection tool: no diagnosis, mental-health detection, unsupported medical advice, or clinical interpretation of scores.
+
+### Testing strategy
+
+- **Validation:** each allowed mood; missing/invalid mood; today, past, missing, impossible, and future dates; empty/whitespace notes; notes at and beyond the limit; non-string notes.
+- **Storage:** missing key; valid empty/populated collections; malformed JSON; missing records array; malformed records; invalid mood/date/timestamp; duplicate IDs and dates; cancelled/confirmed recovery; verify unrelated keys remain intact.
+- **CRUD:** create one daily entry; reject a second create for that date or load it for edit; edit all fields while preserving ID/`createdAt` and advancing `updatedAt`; delete one entry; verify history and refresh persistence.
+- **Analytics:** empty, partial, and full weeks; Monday/Sunday; month/year boundaries; all five mood values; category distribution; score averages; tied most-frequent moods; missing dates excluded; monthly calendar contains no invented moods.
+- **UI and integration:** radio keyboard behavior, validation/error associations, date navigation, history edit/delete, Dashboard today-only behavior and refresh, both themes, responsive desktop/tablet/mobile, browser persistence, and recovery.
+- **Final regression:** direct `#mood` navigation, Back/Forward, mobile navigation, Dashboard, Activity, Hydration, Tasks, Study, Profile, Goals, and Theme; check console/network and preserve all unrelated storage.
+
+### Five-stage implementation plan
+
+1. **Stage 1 — Architecture proposal (complete):** inspect the actual repository and document the data model, validation, modules, UI, analytics, privacy, testing, and stage dependencies. No application feature is implemented.
+2. **Stage 2 — UI implementation (proposed):** replace the Mood placeholder with responsive semantic markup and Warm Sand styles. Any preview values must be clearly labeled illustrative and must not appear to be saved. No persistence or real CRUD.
+3. **Stage 3 — CRUD and Local Storage (proposed):** add validation, data, form, and history modules; enforce one entry per date; implement create/edit/delete and explicit corrupted-data recovery; connect history to real records.
+4. **Stage 4 — Mood analytics and Dashboard integration (proposed):** add pure weekly/monthly calculations, daily distribution views, monthly calendar data, and the Dashboard's independent today-only summary.
+5. **Stage 5 — Final verification (proposed):** perform real-browser CRUD, recovery, keyboard/accessibility, responsive, theme, navigation, console/network, and cross-feature regression checks; fix verified issues and record actual outcomes.
+
+Each stage depends on the prior one: Stage 2 establishes the accessible page; Stage 3 supplies validated records; Stage 4 calculates from those records; Stage 5 verifies the integrated result. Do not move persistence or analytics into earlier stages.
+
+### Files proposed for later stages and risks
+
+- Stage 2: `index.html`, `css/components.css`, and `css/responsive.css`.
+- Stage 3: `js/mood-validation.js`, `js/mood-data.js`, `js/mood-form.js`, `js/mood-history.js`, plus `js/app.js` initialization.
+- Stage 4: `js/mood-progress.js`, `js/mood-dashboard.js`, the existing Dashboard Mood card and Mood page markup in `index.html`, and `js/app.js` initialization.
+- Stage 5: fix only verified issues and update `project-architecture.md` with actual verification results. Do not add test dependencies without approval.
+
+The main product tradeoff is that one daily entry cannot represent multiple emotional changes; keep the UI clear that it is a daily snapshot and allow editing. An average score can imply false precision; label it as an arithmetic summary, show category distribution beside it, and make it optional if user review finds it unhelpful. Calendar blanks can be mistaken for neutral moods; show them as no entry. Free-text notes may be sensitive; store locally and do not send them to external systems. These risks do not require changing existing architecture.
